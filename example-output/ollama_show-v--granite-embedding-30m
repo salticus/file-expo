@@ -1,0 +1,154 @@
+  Model
+    architecture        bert      
+    parameters          30.15M    
+    context length      512       
+    embedding length    384       
+    quantization        F16       
+
+  Capabilities
+    embedding    
+
+  Metadata
+    bert.attention.causal                false                       
+    bert.attention.head_count            12                          
+    bert.attention.layer_norm_epsilon    1e-12                       
+    bert.block_count                     6                           
+    bert.context_length                  512                         
+    bert.embedding_length                384                         
+    bert.feed_forward_length             1536                        
+    bert.pooling_type                    2                           
+    general.architecture                 bert                        
+    general.basename                     granite-embedding           
+    general.file_type                    1                           
+    general.finetune                     english                     
+    general.languages                    [en]                        
+    general.license                      apache-2.0                  
+    general.parameter_count              3.0146688e+07               
+    general.quantization_version         2                           
+    general.size_label                   30M                         
+    general.tags                         [language ...+3 more]       
+    general.type                         model                       
+    tokenizer.ggml.add_bos_token         true                        
+    tokenizer.ggml.add_eos_token         true                        
+    tokenizer.ggml.bos_token_id          0                           
+    tokenizer.ggml.cls_token_id          0                           
+    tokenizer.ggml.eos_token_id          2                           
+    tokenizer.ggml.mask_token_id         50264                       
+    tokenizer.ggml.merges                [Ġ t Ġ a ...+49998 more]    
+    tokenizer.ggml.model                 gpt2                        
+    tokenizer.ggml.padding_token_id      1                           
+    tokenizer.ggml.pre                   gpt-2                       
+    tokenizer.ggml.seperator_token_id    2                           
+    tokenizer.ggml.token_type            [3 3 3 ...+50262 more]      
+    tokenizer.ggml.token_type_count      2                           
+    tokenizer.ggml.tokens                [<s> ...+50264 more]        
+    tokenizer.ggml.unknown_token_id      3                           
+
+  Tensors
+    token_embd_norm.bias              F32    [384]          
+    token_embd_norm.weight            F32    [384]          
+    position_embd.weight              F32    [384 512]      
+    token_types.weight                F32    [384 2]        
+    token_embd.weight                 F16    [384 50265]    
+    blk.0.attn_output_norm.bias       F32    [384]          
+    blk.0.attn_output_norm.weight     F32    [384]          
+    blk.0.attn_output.bias            F32    [384]          
+    blk.0.attn_output.weight          F16    [384 384]      
+    blk.0.attn_k.bias                 F32    [384]          
+    blk.0.attn_k.weight               F16    [384 384]      
+    blk.0.attn_q.bias                 F32    [384]          
+    blk.0.attn_q.weight               F16    [384 384]      
+    blk.0.attn_v.bias                 F32    [384]          
+    blk.0.attn_v.weight               F16    [384 384]      
+    blk.0.ffn_up.bias                 F32    [1536]         
+    blk.0.ffn_up.weight               F16    [384 1536]     
+    blk.0.layer_output_norm.bias      F32    [384]          
+    blk.0.layer_output_norm.weight    F32    [384]          
+    blk.0.ffn_down.bias               F32    [384]          
+    blk.0.ffn_down.weight             F16    [1536 384]     
+    blk.1.attn_output_norm.bias       F32    [384]          
+    blk.1.attn_output_norm.weight     F32    [384]          
+    blk.1.attn_output.bias            F32    [384]          
+    blk.1.attn_output.weight          F16    [384 384]      
+    blk.1.attn_k.bias                 F32    [384]          
+    blk.1.attn_k.weight               F16    [384 384]      
+    blk.1.attn_q.bias                 F32    [384]          
+    blk.1.attn_q.weight               F16    [384 384]      
+    blk.1.attn_v.bias                 F32    [384]          
+    blk.1.attn_v.weight               F16    [384 384]      
+    blk.1.ffn_up.bias                 F32    [1536]         
+    blk.1.ffn_up.weight               F16    [384 1536]     
+    blk.1.layer_output_norm.bias      F32    [384]          
+    blk.1.layer_output_norm.weight    F32    [384]          
+    blk.1.ffn_down.bias               F32    [384]          
+    blk.1.ffn_down.weight             F16    [1536 384]     
+    blk.2.attn_output_norm.bias       F32    [384]          
+    blk.2.attn_output_norm.weight     F32    [384]          
+    blk.2.attn_output.bias            F32    [384]          
+    blk.2.attn_output.weight          F16    [384 384]      
+    blk.2.attn_k.bias                 F32    [384]          
+    blk.2.attn_k.weight               F16    [384 384]      
+    blk.2.attn_q.bias                 F32    [384]          
+    blk.2.attn_q.weight               F16    [384 384]      
+    blk.2.attn_v.bias                 F32    [384]          
+    blk.2.attn_v.weight               F16    [384 384]      
+    blk.2.ffn_up.bias                 F32    [1536]         
+    blk.2.ffn_up.weight               F16    [384 1536]     
+    blk.2.layer_output_norm.bias      F32    [384]          
+    blk.2.layer_output_norm.weight    F32    [384]          
+    blk.2.ffn_down.bias               F32    [384]          
+    blk.2.ffn_down.weight             F16    [1536 384]     
+    blk.3.attn_output_norm.bias       F32    [384]          
+    blk.3.attn_output_norm.weight     F32    [384]          
+    blk.3.attn_output.bias            F32    [384]          
+    blk.3.attn_output.weight          F16    [384 384]      
+    blk.3.attn_k.bias                 F32    [384]          
+    blk.3.attn_k.weight               F16    [384 384]      
+    blk.3.attn_q.bias                 F32    [384]          
+    blk.3.attn_q.weight               F16    [384 384]      
+    blk.3.attn_v.bias                 F32    [384]          
+    blk.3.attn_v.weight               F16    [384 384]      
+    blk.3.ffn_up.bias                 F32    [1536]         
+    blk.3.ffn_up.weight               F16    [384 1536]     
+    blk.3.layer_output_norm.bias      F32    [384]          
+    blk.3.layer_output_norm.weight    F32    [384]          
+    blk.3.ffn_down.bias               F32    [384]          
+    blk.3.ffn_down.weight             F16    [1536 384]     
+    blk.4.attn_output_norm.bias       F32    [384]          
+    blk.4.attn_output_norm.weight     F32    [384]          
+    blk.4.attn_output.bias            F32    [384]          
+    blk.4.attn_output.weight          F16    [384 384]      
+    blk.4.attn_k.bias                 F32    [384]          
+    blk.4.attn_k.weight               F16    [384 384]      
+    blk.4.attn_q.bias                 F32    [384]          
+    blk.4.attn_q.weight               F16    [384 384]      
+    blk.4.attn_v.bias                 F32    [384]          
+    blk.4.attn_v.weight               F16    [384 384]      
+    blk.4.ffn_up.bias                 F32    [1536]         
+    blk.4.ffn_up.weight               F16    [384 1536]     
+    blk.4.layer_output_norm.bias      F32    [384]          
+    blk.4.layer_output_norm.weight    F32    [384]          
+    blk.4.ffn_down.bias               F32    [384]          
+    blk.4.ffn_down.weight             F16    [1536 384]     
+    blk.5.attn_output_norm.bias       F32    [384]          
+    blk.5.attn_output_norm.weight     F32    [384]          
+    blk.5.attn_output.bias            F32    [384]          
+    blk.5.attn_output.weight          F16    [384 384]      
+    blk.5.attn_k.bias                 F32    [384]          
+    blk.5.attn_k.weight               F16    [384 384]      
+    blk.5.attn_q.bias                 F32    [384]          
+    blk.5.attn_q.weight               F16    [384 384]      
+    blk.5.attn_v.bias                 F32    [384]          
+    blk.5.attn_v.weight               F16    [384 384]      
+    blk.5.ffn_up.bias                 F32    [1536]         
+    blk.5.ffn_up.weight               F16    [384 1536]     
+    blk.5.layer_output_norm.bias      F32    [384]          
+    blk.5.layer_output_norm.weight    F32    [384]          
+    blk.5.ffn_down.bias               F32    [384]          
+    blk.5.ffn_down.weight             F16    [1536 384]     
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
