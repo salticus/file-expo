@@ -1,0 +1,251 @@
+./models/granite-embedding-30m: 59.6 MiB
+
+== header  [0x00000000 .. 0x00000018)  24 bytes
+  magic                'GGUF'   [0x00000000 .. 0x00000004)
+  version              3        [0x00000004 .. 0x00000008)
+  tensor_count         101      [0x00000008 .. 0x00000010)
+  kv_count             34       [0x00000010 .. 0x00000018)
+  byte order           little
+
+== metadata  [0x00000018 .. 0x001af9a4)  34 keys, 1.7 MiB
+  general.architecture               string               44 B  'bert'
+  general.type                       string               37 B  'model'
+  general.name                       string               61 B  'Granite Embedding 30m English'
+  general.finetune                   string               43 B  'english'
+  general.basename                   string               53 B  'granite-embedding'
+  general.size_label                 string               41 B  '30M'
+  general.license                    string               45 B  'apache-2.0'
+  general.tags                       array<string>       112 B  string[4] ['language', 'granite', 'embeddings', 'sentence-similarity']
+  general.languages                  array<string>        51 B  string[1] ['en']
+  bert.block_count                   uint32               32 B  6
+  bert.context_length                uint32               35 B  512
+  bert.embedding_length              uint32               37 B  384
+  bert.feed_forward_length           uint32               40 B  1536
+  bert.attention.head_count          uint32               41 B  12
+  bert.attention.layer_norm_epsilon  float32              49 B  1e-12
+  general.file_type                  uint32               33 B  1
+  bert.attention.causal              bool                 34 B  False
+  bert.pooling_type                  uint32               33 B  2
+  tokenizer.ggml.model               string               44 B  'gpt2'
+  tokenizer.ggml.pre                 string               43 B  'gpt-2'
+  tokenizer.ggml.tokens              array<string>    758965 B  string[50265] ['<s>', '<pad>', '</s>', '<unk>', '.', 'Ġthe', ',', 'Ġto', ... +50257]
+  tokenizer.ggml.token_type          array<int32>     201109 B  int32[50265] [3, 3, 3, 3, 1, 1, 1, 1, ... +50257]
+  tokenizer.ggml.merges              array<string>    806349 B  string[50000] ['Ġ t', 'Ġ a', 'h e', 'i n', 'r e', 'o n', 'Ġt he', 'e r', ... +49992]
+  tokenizer.ggml.bos_token_id        uint32               43 B  0
+  tokenizer.ggml.eos_token_id        uint32               43 B  2
+  tokenizer.ggml.unknown_token_id    uint32               47 B  3
+  tokenizer.ggml.seperator_token_id  uint32               49 B  2
+  tokenizer.ggml.padding_token_id    uint32               47 B  1
+  tokenizer.ggml.cls_token_id        uint32               43 B  0
+  tokenizer.ggml.mask_token_id       uint32               44 B  50264
+  tokenizer.ggml.add_bos_token       bool                 41 B  True
+  tokenizer.ggml.add_eos_token       bool                 41 B  True
+  tokenizer.ggml.token_type_count    uint32               47 B  2
+  general.quantization_version       uint32               44 B  2
+
+== tensor info  [0x001af9a4 .. 0x001b0fed)  101 tensors, 5.6 KiB
+  token_embd_norm.bias            F32    384               1.5 KiB  data @ 0x001b1000
+  token_embd_norm.weight          F32    384               1.5 KiB  data @ 0x001b1600
+  position_embd.weight            F32    384x512         768.0 KiB  data @ 0x001b1c00
+  token_types.weight              F32    384x2             3.0 KiB  data @ 0x00271c00
+  token_embd.weight               F16    384x50265        36.8 MiB  data @ 0x00272800
+  blk.0.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x02743300
+  blk.0.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x02743900
+  blk.0.attn_output.bias          F32    384               1.5 KiB  data @ 0x02743f00
+  blk.0.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x02744500
+  blk.0.attn_k.bias               F32    384               1.5 KiB  data @ 0x0278c500
+  blk.0.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x0278cb00
+  blk.0.attn_q.bias               F32    384               1.5 KiB  data @ 0x027d4b00
+  blk.0.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x027d5100
+  blk.0.attn_v.bias               F32    384               1.5 KiB  data @ 0x0281d100
+  blk.0.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x0281d700
+  blk.0.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x02865700
+  blk.0.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x02866f00
+  blk.0.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x02986f00
+  blk.0.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x02987500
+  blk.0.ffn_down.bias             F32    384               1.5 KiB  data @ 0x02987b00
+  blk.0.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x02988100
+  blk.1.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x02aa8100
+  blk.1.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x02aa8700
+  blk.1.attn_output.bias          F32    384               1.5 KiB  data @ 0x02aa8d00
+  blk.1.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x02aa9300
+  blk.1.attn_k.bias               F32    384               1.5 KiB  data @ 0x02af1300
+  blk.1.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x02af1900
+  blk.1.attn_q.bias               F32    384               1.5 KiB  data @ 0x02b39900
+  blk.1.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x02b39f00
+  blk.1.attn_v.bias               F32    384               1.5 KiB  data @ 0x02b81f00
+  blk.1.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x02b82500
+  blk.1.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x02bca500
+  blk.1.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x02bcbd00
+  blk.1.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x02cebd00
+  blk.1.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x02cec300
+  blk.1.ffn_down.bias             F32    384               1.5 KiB  data @ 0x02cec900
+  blk.1.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x02cecf00
+  blk.2.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x02e0cf00
+  blk.2.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x02e0d500
+  blk.2.attn_output.bias          F32    384               1.5 KiB  data @ 0x02e0db00
+  blk.2.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x02e0e100
+  blk.2.attn_k.bias               F32    384               1.5 KiB  data @ 0x02e56100
+  blk.2.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x02e56700
+  blk.2.attn_q.bias               F32    384               1.5 KiB  data @ 0x02e9e700
+  blk.2.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x02e9ed00
+  blk.2.attn_v.bias               F32    384               1.5 KiB  data @ 0x02ee6d00
+  blk.2.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x02ee7300
+  blk.2.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x02f2f300
+  blk.2.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x02f30b00
+  blk.2.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x03050b00
+  blk.2.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x03051100
+  blk.2.ffn_down.bias             F32    384               1.5 KiB  data @ 0x03051700
+  blk.2.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x03051d00
+  blk.3.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x03171d00
+  blk.3.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x03172300
+  blk.3.attn_output.bias          F32    384               1.5 KiB  data @ 0x03172900
+  blk.3.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x03172f00
+  blk.3.attn_k.bias               F32    384               1.5 KiB  data @ 0x031baf00
+  blk.3.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x031bb500
+  blk.3.attn_q.bias               F32    384               1.5 KiB  data @ 0x03203500
+  blk.3.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x03203b00
+  blk.3.attn_v.bias               F32    384               1.5 KiB  data @ 0x0324bb00
+  blk.3.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x0324c100
+  blk.3.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x03294100
+  blk.3.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x03295900
+  blk.3.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x033b5900
+  blk.3.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x033b5f00
+  blk.3.ffn_down.bias             F32    384               1.5 KiB  data @ 0x033b6500
+  blk.3.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x033b6b00
+  blk.4.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x034d6b00
+  blk.4.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x034d7100
+  blk.4.attn_output.bias          F32    384               1.5 KiB  data @ 0x034d7700
+  blk.4.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x034d7d00
+  blk.4.attn_k.bias               F32    384               1.5 KiB  data @ 0x0351fd00
+  blk.4.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x03520300
+  blk.4.attn_q.bias               F32    384               1.5 KiB  data @ 0x03568300
+  blk.4.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x03568900
+  blk.4.attn_v.bias               F32    384               1.5 KiB  data @ 0x035b0900
+  blk.4.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x035b0f00
+  blk.4.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x035f8f00
+  blk.4.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x035fa700
+  blk.4.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x0371a700
+  blk.4.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x0371ad00
+  blk.4.ffn_down.bias             F32    384               1.5 KiB  data @ 0x0371b300
+  blk.4.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x0371b900
+  blk.5.attn_output_norm.bias     F32    384               1.5 KiB  data @ 0x0383b900
+  blk.5.attn_output_norm.weight   F32    384               1.5 KiB  data @ 0x0383bf00
+  blk.5.attn_output.bias          F32    384               1.5 KiB  data @ 0x0383c500
+  blk.5.attn_output.weight        F16    384x384         288.0 KiB  data @ 0x0383cb00
+  blk.5.attn_k.bias               F32    384               1.5 KiB  data @ 0x03884b00
+  blk.5.attn_k.weight             F16    384x384         288.0 KiB  data @ 0x03885100
+  blk.5.attn_q.bias               F32    384               1.5 KiB  data @ 0x038cd100
+  blk.5.attn_q.weight             F16    384x384         288.0 KiB  data @ 0x038cd700
+  blk.5.attn_v.bias               F32    384               1.5 KiB  data @ 0x03915700
+  blk.5.attn_v.weight             F16    384x384         288.0 KiB  data @ 0x03915d00
+  blk.5.ffn_up.bias               F32    1536              6.0 KiB  data @ 0x0395dd00
+  blk.5.ffn_up.weight             F16    384x1536          1.1 MiB  data @ 0x0395f500
+  blk.5.layer_output_norm.bias    F32    384               1.5 KiB  data @ 0x03a7f500
+  blk.5.layer_output_norm.weight  F32    384               1.5 KiB  data @ 0x03a7fb00
+  blk.5.ffn_down.bias             F32    384               1.5 KiB  data @ 0x03a80100
+  blk.5.ffn_down.weight           F16    1536x384          1.1 MiB  data @ 0x03a80700
+== padding  [0x001b0fed .. 0x001b1000)  19 bytes (alignment 32)
+
+== tensor data  [0x001b1000 .. 0x03ba0700)  57.9 MiB
+  token_embd_norm.bias            [0x001b1000 .. 0x001b1600)  [-0.04248, -0.06738, -0.04541, -0.000618, 0.06006, -0.04541, 0.03296, -0.02026, ...]
+  token_embd_norm.weight          [0x001b1600 .. 0x001b1c00)  [0.416, 0.4473, 0.4102, 0.332, 0.3555, 0.4219, 0.3984, 0.3438, ...]
+  position_embd.weight            [0x001b1c00 .. 0x00271c00)  [-0.2969, 0.01721, 0.01648, -0.1553, 0.1572, 0.05225, -0.07666, 0.05225, ...]
+  token_types.weight              [0x00271c00 .. 0x00272800)  [-0.08496, 0.08984, 0.03088, 0.05664, -0.05322, 0.06543, 0.03223, 0.01636, ...]
+  token_embd.weight               [0x00272800 .. 0x02743300)  [0.4277, -0.01227, -0.03711, 0.07129, -0.2393, -0.004822, -0.01233, -0.01892, ...]
+  blk.0.attn_output_norm.bias     [0x02743300 .. 0x02743900)  [0.08789, -0.006927, -0.001068, -0.02466, -0.03442, -0.03418, -0.03564, -0.04028, ...]
+  blk.0.attn_output_norm.weight   [0x02743900 .. 0x02743f00)  [0.8672, 0.7422, 0.7812, 0.2773, 0.3242, 0.7422, 0.3691, 0.2158, ...]
+  blk.0.attn_output.bias          [0x02743f00 .. 0x02744500)  [-0.03906, 0.007629, 0.004242, 0.01782, -0.04004, -0.1016, -0.1934, 0.06641, ...]
+  blk.0.attn_output.weight        [0x02744500 .. 0x0278c500)  [0.003601, 0.02222, -0.02954, -0.002808, 0.04297, 0.01233, 0.02832, -0.01221, ...]
+  blk.0.attn_k.bias               [0x0278c500 .. 0x0278cb00)  [-0.668, -0.6094, -1.117, -0.625, -0.8477, -1.047, -0.8828, 0.3281, ...]
+  blk.0.attn_k.weight             [0x0278cb00 .. 0x027d4b00)  [-0.2314, 0.06738, 0.02197, 0.06177, -0.1582, 0.2812, -0.3809, -0.02026, ...]
+  blk.0.attn_q.bias               [0x027d4b00 .. 0x027d5100)  [-0.2119, -0.3984, -1.039, -0.3008, -0.6797, -0.8242, -0.9023, 0.2246, ...]
+  blk.0.attn_q.weight             [0x027d5100 .. 0x0281d100)  [-0.3887, 0.1641, -0.01221, 0.03613, -0.1406, 0.1934, -0.1699, 0.004883, ...]
+  blk.0.attn_v.bias               [0x0281d100 .. 0x0281d700)  [-0.01624, -0.08496, -0.01062, -0.02441, 0.01135, 0.00386, 0.0238, 0.01855, ...]
+  blk.0.attn_v.weight             [0x0281d700 .. 0x02865700)  [0.03174, -0.05176, 0.0625, 0.03662, 0.005615, 0.04541, 0.05591, 0.06201, ...]
+  blk.0.ffn_up.bias               [0x02865700 .. 0x02866f00)  [-0.2695, -0.4688, -0.7422, -0.2383, -0.2969, -0.3535, -0.006653, -0.4531, ...]
+  blk.0.ffn_up.weight             [0x02866f00 .. 0x02986f00)  [-0.02026, -0.03906, -0.03198, -0.1387, 0.209, 0.03247, 0.208, 0.3633, ...]
+  blk.0.layer_output_norm.bias    [0x02986f00 .. 0x02987500)  [-0.00235, 0.006226, 0.003525, 0.003448, 0.004364, 0.006989, 0.006714, 0.003235, ...]
+  blk.0.layer_output_norm.weight  [0x02987500 .. 0x02987b00)  [0.3379, 0.3398, 0.3633, 0.124, 0.2031, 0.3594, 0.1904, 0.167, ...]
+  blk.0.ffn_down.bias             [0x02987b00 .. 0x02988100)  [0.01465, -0.02869, 0.03564, -0.2354, 0.1855, -0.0005875, 0.104, 0.1494, ...]
+  blk.0.ffn_down.weight           [0x02988100 .. 0x02aa8100)  [0.04028, 0.003784, -0.006653, -0.00267, 0.02661, 0.0293, 0.01526, 0.01807, ...]
+  blk.1.attn_output_norm.bias     [0x02aa8100 .. 0x02aa8700)  [-0.04883, -0.08594, -0.04785, -0.01221, -0.008179, -0.02441, -0.03418, -0.001923, ...]
+  blk.1.attn_output_norm.weight   [0x02aa8700 .. 0x02aa8d00)  [0.875, 0.7344, 0.7422, 0.1914, 0.252, 0.75, 0.1934, 0.2207, ...]
+  blk.1.attn_output.bias          [0x02aa8d00 .. 0x02aa9300)  [0.000576, -0.002991, -0.0007362, -0.03613, -0.02026, -0.008789, -0.001358, -0.03564, ...]
+  blk.1.attn_output.weight        [0x02aa9300 .. 0x02af1300)  [0.009216, -0.008545, 0.006073, -0.001099, -0.01019, 0.003494, 0.03442, -0.006226, ...]
+  blk.1.attn_k.bias               [0x02af1300 .. 0x02af1900)  [0.09961, -0.4141, -0.2188, 0.06299, 0.08887, -0.2559, -0.1855, -0.2578, ...]
+  blk.1.attn_k.weight             [0x02af1900 .. 0x02b39900)  [0.1484, 0.06348, 0.08154, -0.04736, -0.3984, -0.0144, -0.5859, -0.2598, ...]
+  blk.1.attn_q.bias               [0x02b39900 .. 0x02b39f00)  [-1.5, 0.2422, -0.2832, 0.5234, -1.875, 0.8047, 0.03662, -0.3262, ...]
+  blk.1.attn_q.weight             [0x02b39f00 .. 0x02b81f00)  [0.3184, 0.0009117, 0.2139, -0.006653, -0.09375, 0.05347, -0.6133, 0.1465, ...]
+  blk.1.attn_v.bias               [0x02b81f00 .. 0x02b82500)  [-0.01202, -0.01074, -0.0271, 0.02979, 0.007019, -0.01215, 0.07031, -0.09961, ...]
+  blk.1.attn_v.weight             [0x02b82500 .. 0x02bca500)  [0.07764, 0.01288, -0.01587, -0.1504, -0.06201, 0.006409, -0.05225, -0.021, ...]
+  blk.1.ffn_up.bias               [0x02bca500 .. 0x02bcbd00)  [0.01807, -0.5312, -0.332, -0.5469, -0.4062, -0.457, -0.2734, -1.047, ...]
+  blk.1.ffn_up.weight             [0x02bcbd00 .. 0x02cebd00)  [-0.05884, -0.06543, -0.006287, -0.08496, -0.123, 0.03345, 0.2578, -0.01721, ...]
+  blk.1.layer_output_norm.bias    [0x02cebd00 .. 0x02cec300)  [0.01074, 0.008667, 0.01245, -0.001175, 0.004761, 0.006226, 0.004456, -0.001663, ...]
+  blk.1.layer_output_norm.weight  [0x02cec300 .. 0x02cec900)  [0.3438, 0.3555, 0.3711, 0.1191, 0.1641, 0.3789, 0.1299, 0.1387, ...]
+  blk.1.ffn_down.bias             [0x02cec900 .. 0x02cecf00)  [-0.001419, -0.03296, -0.02856, -0.2109, 0.2031, 0.02197, 0.1543, 0.1611, ...]
+  blk.1.ffn_down.weight           [0x02cecf00 .. 0x02e0cf00)  [-0.04297, 0.06201, -0.1162, 0.08643, -0.03442, -0.06738, -0.01483, 0.06543, ...]
+  blk.2.attn_output_norm.bias     [0x02e0cf00 .. 0x02e0d500)  [-0.05713, -0.06201, -0.01965, -0.05029, -0.04565, -0.08594, -0.03418, -0.0437, ...]
+  blk.2.attn_output_norm.weight   [0x02e0d500 .. 0x02e0db00)  [0.8203, 0.6758, 0.7227, 0.1777, 0.1582, 0.7227, 0.1768, 0.1797, ...]
+  blk.2.attn_output.bias          [0x02e0db00 .. 0x02e0e100)  [0.0006561, -0.00473, -0.00119, -0.007812, 0.01025, -0.004456, 0.04126, -5.531e-05, ...]
+  blk.2.attn_output.weight        [0x02e0e100 .. 0x02e56100)  [0.004333, -0.004517, 0.03857, 0.03857, 0.0542, 0.03638, -0.02417, 0.03442, ...]
+  blk.2.attn_k.bias               [0x02e56100 .. 0x02e56700)  [0.03052, 0.5625, -0.1621, 0.09521, -0.08203, 0.1973, -0.2773, -0.3164, ...]
+  blk.2.attn_k.weight             [0x02e56700 .. 0x02e9e700)  [0.04077, -0.05957, 0.07324, 0.1094, 0.01575, 0.04541, 0.07471, -0.01526, ...]
+  blk.2.attn_q.bias               [0x02e9e700 .. 0x02e9ed00)  [0.375, 0.4219, -0.2578, 0.05225, 1.594, 0.2188, -1.375, 0.3145, ...]
+  blk.2.attn_q.weight             [0x02e9ed00 .. 0x02ee6d00)  [-0.1016, 0.08936, -0.06934, -0.1797, 0.05591, -0.123, -0.03516, 0.168, ...]
+  blk.2.attn_v.bias               [0x02ee6d00 .. 0x02ee7300)  [0.1084, -0.03271, -0.02368, 0.06641, 0.1855, -0.001343, -0.02234, -0.03174, ...]
+  blk.2.attn_v.weight             [0x02ee7300 .. 0x02f2f300)  [-0.002716, -0.03735, -0.04541, 0.05688, -0.01135, -0.08203, -0.008057, 0.3086, ...]
+  blk.2.ffn_up.bias               [0x02f2f300 .. 0x02f30b00)  [-0.3633, -0.124, -0.3828, -0.2031, -0.207, -0.625, -0.02783, -0.375, ...]
+  blk.2.ffn_up.weight             [0x02f30b00 .. 0x03050b00)  [0.003998, 0.07031, 0.04639, 0.1934, -0.3828, 0.07861, -0.002594, 0.3477, ...]
+  blk.2.layer_output_norm.bias    [0x03050b00 .. 0x03051100)  [0.01178, 0.01471, 0.0188, 0.003937, 0.01074, 0.02148, 0.001022, 0.005829, ...]
+  blk.2.layer_output_norm.weight  [0x03051100 .. 0x03051700)  [0.3789, 0.3398, 0.3984, 0.1445, 0.1777, 0.377, 0.1279, 0.1436, ...]
+  blk.2.ffn_down.bias             [0x03051700 .. 0x03051d00)  [-0.003754, 0.04126, -0.02173, -0.3945, 0.0957, 0.04321, -0.2129, 0.2168, ...]
+  blk.2.ffn_down.weight           [0x03051d00 .. 0x03171d00)  [0.0752, -0.01495, 0.02844, 0.03711, 0.04761, -0.09619, -0.0188, 0.03223, ...]
+  blk.3.attn_output_norm.bias     [0x03171d00 .. 0x03172300)  [-0.03467, -0.04712, -0.01624, -0.05615, -0.05322, -0.04834, -0.05737, -0.0155, ...]
+  blk.3.attn_output_norm.weight   [0x03172300 .. 0x03172900)  [0.6953, 0.6172, 0.6953, 0.2139, 0.1738, 0.7031, 0.1133, 0.1445, ...]
+  blk.3.attn_output.bias          [0x03172900 .. 0x03172f00)  [0.004669, -0.008057, 0.006165, -0.01196, -0.05273, -0.009399, 0.04346, 0.1045, ...]
+  blk.3.attn_output.weight        [0x03172f00 .. 0x031baf00)  [-0.00531, 0.02197, -0.07861, 0.0304, 0.04102, 0.08447, -0.03223, 0.01367, ...]
+  blk.3.attn_k.bias               [0x031baf00 .. 0x031bb500)  [-0.7188, 0.126, 0.2969, -0.1973, -0.3594, -0.4336, -0.08203, 0.03052, ...]
+  blk.3.attn_k.weight             [0x031bb500 .. 0x03203500)  [0.007324, -0.2139, 0.08594, 0.0004425, 0.1758, 0.08203, 0.1719, 0.209, ...]
+  blk.3.attn_q.bias               [0x03203500 .. 0x03203b00)  [-0.4648, 0.6055, 0.5938, 0.007507, -0.7422, -1.016, 0.2344, 0.3379, ...]
+  blk.3.attn_q.weight             [0x03203b00 .. 0x0324bb00)  [-0.1826, -0.2109, 0.1465, -0.1406, -0.05713, 0.0003662, 0.07666, 0.3535, ...]
+  blk.3.attn_v.bias               [0x0324bb00 .. 0x0324c100)  [-0.05786, -0.001511, -0.001709, 0.03027, -0.02087, -0.0415, -0.0155, 0.02808, ...]
+  blk.3.attn_v.weight             [0x0324c100 .. 0x03294100)  [0.01099, -0.1426, 0.02417, 0.07324, 0.1104, 0.1309, 0.06104, 0.0152, ...]
+  blk.3.ffn_up.bias               [0x03294100 .. 0x03295900)  [-0.3496, 0.03418, -0.375, -0.3281, -0.1289, -0.3301, -0.3105, -0.2246, ...]
+  blk.3.ffn_up.weight             [0x03295900 .. 0x033b5900)  [0.01599, 0.06934, -0.02026, 0.2402, 0.4727, -0.1201, -0.09766, 0.05103, ...]
+  blk.3.layer_output_norm.bias    [0x033b5900 .. 0x033b5f00)  [-0.008911, 0.001587, -0.0155, -0.002823, -0.001205, 0.0006638, -0.00415, -0.001938, ...]
+  blk.3.layer_output_norm.weight  [0x033b5f00 .. 0x033b6500)  [0.3105, 0.2656, 0.3125, 0.126, 0.1074, 0.3164, 0.08301, 0.0918, ...]
+  blk.3.ffn_down.bias             [0x033b6500 .. 0x033b6b00)  [-0.02344, 0.04883, -0.05811, -0.1953, 0.00322, -0.007812, 0.06055, 0.3418, ...]
+  blk.3.ffn_down.weight           [0x033b6b00 .. 0x034d6b00)  [-0.007141, -0.05249, 0.1123, 0.05298, -0.03345, 0.01367, -0.005951, 0.02197, ...]
+  blk.4.attn_output_norm.bias     [0x034d6b00 .. 0x034d7100)  [0.04321, -0.07031, -0.1157, -0.06348, -0.004639, 0.02222, -0.05664, -0.07861, ...]
+  blk.4.attn_output_norm.weight   [0x034d7100 .. 0x034d7700)  [0.9297, 0.8359, 0.9414, 0.6016, 0.6172, 0.9141, 0.3652, 0.4648, ...]
+  blk.4.attn_output.bias          [0x034d7700 .. 0x034d7d00)  [-0.005432, 0.004089, -0.01093, -0.008545, -0.0625, 0.001068, 0.09912, 0.07129, ...]
+  blk.4.attn_output.weight        [0x034d7d00 .. 0x0351fd00)  [-0.008911, -0.02759, -0.07666, -0.03516, 0.03833, -0.03857, 0.02148, -0.1426, ...]
+  blk.4.attn_k.bias               [0x0351fd00 .. 0x03520300)  [-0.06543, 0.4473, 0.6992, -1.516, -1.414, 2.125, -0.8984, -1.219, ...]
+  blk.4.attn_k.weight             [0x03520300 .. 0x03568300)  [0.2539, -0.03125, 0.2002, -0.3164, -0.05029, 0.2393, -0.1865, 0.5156, ...]
+  blk.4.attn_q.bias               [0x03568300 .. 0x03568900)  [-0.2539, -0.4727, 0.1855, -0.4531, 0.4434, -0.3086, 0.3613, 0.6953, ...]
+  blk.4.attn_q.weight             [0x03568900 .. 0x035b0900)  [0.01031, -0.1143, 0.03113, 0.07568, 0.125, -0.02966, -0.02966, -0.4551, ...]
+  blk.4.attn_v.bias               [0x035b0900 .. 0x035b0f00)  [-0.01318, 0.01245, 0.0008621, 0.003494, 0.004089, -0.0105, 0.01025, 0.01221, ...]
+  blk.4.attn_v.weight             [0x035b0f00 .. 0x035f8f00)  [0.0238, 0.1021, 0.1387, 0.08301, -0.09668, 0.1064, 0.1084, 0.08691, ...]
+  blk.4.ffn_up.bias               [0x035f8f00 .. 0x035fa700)  [-0.1621, -0.6719, -0.2754, -0.4043, -0.3008, -0.3633, -0.127, -0.1758, ...]
+  blk.4.ffn_up.weight             [0x035fa700 .. 0x0371a700)  [-0.1069, 0.05469, -0.007324, 0.02222, 0.08105, 0.003128, 0.1484, -0.1201, ...]
+  blk.4.layer_output_norm.bias    [0x0371a700 .. 0x0371ad00)  [-0.04053, -0.03076, -0.03516, -0.02515, -0.02698, -0.03296, -0.007874, -0.01111, ...]
+  blk.4.layer_output_norm.weight  [0x0371ad00 .. 0x0371b300)  [0.6797, 0.6055, 0.6914, 0.5781, 0.5625, 0.6758, 0.209, 0.2539, ...]
+  blk.4.ffn_down.bias             [0x0371b300 .. 0x0371b900)  [-0.05933, 0.05737, -0.01685, 0.03003, 0.03809, -0.0105, 0.2695, 0.1855, ...]
+  blk.4.ffn_down.weight           [0x0371b900 .. 0x0383b900)  [0.06348, -0.01343, 0.01624, -0.02356, 0.02551, -0.05371, -0.01526, 0.0835, ...]
+  blk.5.attn_output_norm.bias     [0x0383b900 .. 0x0383bf00)  [-0.1113, 0.0625, 0.08691, 0.03296, -0.04541, -0.07861, -0.01514, -0.0304, ...]
+  blk.5.attn_output_norm.weight   [0x0383bf00 .. 0x0383c500)  [0.4453, 0.4277, 0.459, 0.4277, 0.4238, 0.4609, 0.3438, 0.3418, ...]
+  blk.5.attn_output.bias          [0x0383c500 .. 0x0383cb00)  [-0.02014, 0.008179, -0.01648, -0.03467, 0.01392, -0.0188, 0.01721, 0.04639, ...]
+  blk.5.attn_output.weight        [0x0383cb00 .. 0x03884b00)  [0.1436, 0.1426, 0.1895, -0.09961, 0.2754, 0.08984, -0.168, 0.1011, ...]
+  blk.5.attn_k.bias               [0x03884b00 .. 0x03885100)  [-1.375, 1.141, 0.3633, -0.3359, 0.02344, 0.8594, 0.5859, -0.9766, ...]
+  blk.5.attn_k.weight             [0x03885100 .. 0x038cd100)  [0.02246, -0.1348, -0.05273, -0.1836, -0.07617, -0.03418, -0.0003891, -0.1162, ...]
+  blk.5.attn_q.bias               [0x038cd100 .. 0x038cd700)  [-0.5078, -0.1992, 1.094, -0.8906, 1.078, 0.375, -0.1934, -0.4492, ...]
+  blk.5.attn_q.weight             [0x038cd700 .. 0x03915700)  [-0.1309, 0.1689, 0.06201, 0.2734, 0.1289, -0.09277, 0.2383, 0.04028, ...]
+  blk.5.attn_v.bias               [0x03915700 .. 0x03915d00)  [-0.003326, 0.006165, 0.005005, -0.001106, 0.01831, 0.006104, 0.003876, 0.01306, ...]
+  blk.5.attn_v.weight             [0x03915d00 .. 0x0395dd00)  [0.1367, -0.1084, -0.1523, -0.1084, -0.0105, -0.021, -0.1992, -0.2012, ...]
+  blk.5.ffn_up.bias               [0x0395dd00 .. 0x0395f500)  [0.05127, -0.3203, -0.01758, -0.2539, 0.06836, 0.1055, -0.373, -0.1104, ...]
+  blk.5.ffn_up.weight             [0x0395f500 .. 0x03a7f500)  [0.05054, 0.01501, 0.05127, 0.05371, 0.01685, -0.001663, -0.03955, -0.02747, ...]
+  blk.5.layer_output_norm.bias    [0x03a7f500 .. 0x03a7fb00)  [-1.336, 0.7578, 0.5898, 0.5586, -0.9844, -1.078, -0.7188, -0.3008, ...]
+  blk.5.layer_output_norm.weight  [0x03a7fb00 .. 0x03a80100)  [2.141, 2.094, 2.062, 2.047, 2.047, 2.062, 2.188, 2.219, ...]
+  blk.5.ffn_down.bias             [0x03a80100 .. 0x03a80700)  [0.05322, -0.04028, -0.007233, -0.02881, 0.02246, 0.02808, 0.01202, 0.01349, ...]
+  blk.5.ffn_down.weight           [0x03a80700 .. 0x03ba0700)  [0.02979, 0.03906, -0.04297, -0.04492, -0.1104, -0.08447, -0.01941, -0.2051, ...]

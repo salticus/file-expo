@@ -1,0 +1,171 @@
+
+1. Filename
+-----------
+File:        granite-embedding-30m
+(does not follow the GGUF naming convention: needs at least BaseName-SizeLabel-Version.gguf)
+
+2. Magic number
+---------------
+'GGUF'  bytes: 0x47 0x47 0x55 0x46  (as little-endian uint32: 0x46554747)
+
+3. Version
+----------
+3  (little-endian; bytes: 03 00 00 00)
+
+4. Tensor count
+---------------
+101
+
+5. Metadata KV count
+--------------------
+34
+
+6. Metadata KV pairs
+--------------------
+general.architecture               string         'bert'
+general.type                       string         'model'
+general.name                       string         'Granite Embedding 30m English'
+general.finetune                   string         'english'
+general.basename                   string         'granite-embedding'
+general.size_label                 string         '30M'
+general.license                    string         'apache-2.0'
+general.tags                       array[string]  ['language', 'granite', 'embeddings', 'sentence-similarity']  (4 × string)
+general.languages                  array[string]  ['en']  (1 × string)
+bert.block_count                   uint32         6
+bert.context_length                uint32         512
+bert.embedding_length              uint32         384
+bert.feed_forward_length           uint32         1536
+bert.attention.head_count          uint32         12
+bert.attention.layer_norm_epsilon  float32        1e-12
+general.file_type                  uint32         1
+bert.attention.causal              bool           False
+bert.pooling_type                  uint32         2
+tokenizer.ggml.model               string         'gpt2'
+tokenizer.ggml.pre                 string         'gpt-2'
+tokenizer.ggml.tokens              array[string]  ['<s>', '<pad>', '</s>', '<unk>', '.', 'Ġthe', ',', 'Ġto', … 50,257 more]  (50,265 × string)
+tokenizer.ggml.token_type          array[int32]   [3, 3, 3, 3, 1, 1, 1, 1, … 50,257 more]  (50,265 × int32)
+tokenizer.ggml.merges              array[string]  ['Ġ t', 'Ġ a', 'h e', 'i n', 'r e', 'o n', 'Ġt he', 'e r', … 49,992 more]  (50,000 × string)
+tokenizer.ggml.bos_token_id        uint32         0
+tokenizer.ggml.eos_token_id        uint32         2
+tokenizer.ggml.unknown_token_id    uint32         3
+tokenizer.ggml.seperator_token_id  uint32         2
+tokenizer.ggml.padding_token_id    uint32         1
+tokenizer.ggml.cls_token_id        uint32         0
+tokenizer.ggml.mask_token_id       uint32         50264
+tokenizer.ggml.add_bos_token       bool           True
+tokenizer.ggml.add_eos_token       bool           True
+tokenizer.ggml.token_type_count    uint32         2
+general.quantization_version       uint32         2
+
+7. Tensor info
+--------------
+name                            type  dimensions   file offset
+token_embd_norm.bias            F32   384          1,773,568
+token_embd_norm.weight          F32   384          1,775,104
+position_embd.weight            F32   384 × 512    1,776,640
+token_types.weight              F32   384 × 2      2,563,072
+token_embd.weight               F16   384 × 50265  2,566,144
+blk.0.attn_output_norm.bias     F32   384          41,169,664
+blk.0.attn_output_norm.weight   F32   384          41,171,200
+blk.0.attn_output.bias          F32   384          41,172,736
+blk.0.attn_output.weight        F16   384 × 384    41,174,272
+blk.0.attn_k.bias               F32   384          41,469,184
+blk.0.attn_k.weight             F16   384 × 384    41,470,720
+blk.0.attn_q.bias               F32   384          41,765,632
+blk.0.attn_q.weight             F16   384 × 384    41,767,168
+blk.0.attn_v.bias               F32   384          42,062,080
+blk.0.attn_v.weight             F16   384 × 384    42,063,616
+blk.0.ffn_up.bias               F32   1536         42,358,528
+blk.0.ffn_up.weight             F16   384 × 1536   42,364,672
+blk.0.layer_output_norm.bias    F32   384          43,544,320
+blk.0.layer_output_norm.weight  F32   384          43,545,856
+blk.0.ffn_down.bias             F32   384          43,547,392
+blk.0.ffn_down.weight           F16   1536 × 384   43,548,928
+blk.1.attn_output_norm.bias     F32   384          44,728,576
+blk.1.attn_output_norm.weight   F32   384          44,730,112
+blk.1.attn_output.bias          F32   384          44,731,648
+blk.1.attn_output.weight        F16   384 × 384    44,733,184
+blk.1.attn_k.bias               F32   384          45,028,096
+blk.1.attn_k.weight             F16   384 × 384    45,029,632
+blk.1.attn_q.bias               F32   384          45,324,544
+blk.1.attn_q.weight             F16   384 × 384    45,326,080
+blk.1.attn_v.bias               F32   384          45,620,992
+blk.1.attn_v.weight             F16   384 × 384    45,622,528
+blk.1.ffn_up.bias               F32   1536         45,917,440
+blk.1.ffn_up.weight             F16   384 × 1536   45,923,584
+blk.1.layer_output_norm.bias    F32   384          47,103,232
+blk.1.layer_output_norm.weight  F32   384          47,104,768
+blk.1.ffn_down.bias             F32   384          47,106,304
+blk.1.ffn_down.weight           F16   1536 × 384   47,107,840
+blk.2.attn_output_norm.bias     F32   384          48,287,488
+blk.2.attn_output_norm.weight   F32   384          48,289,024
+blk.2.attn_output.bias          F32   384          48,290,560
+blk.2.attn_output.weight        F16   384 × 384    48,292,096
+blk.2.attn_k.bias               F32   384          48,587,008
+blk.2.attn_k.weight             F16   384 × 384    48,588,544
+blk.2.attn_q.bias               F32   384          48,883,456
+blk.2.attn_q.weight             F16   384 × 384    48,884,992
+blk.2.attn_v.bias               F32   384          49,179,904
+blk.2.attn_v.weight             F16   384 × 384    49,181,440
+blk.2.ffn_up.bias               F32   1536         49,476,352
+blk.2.ffn_up.weight             F16   384 × 1536   49,482,496
+blk.2.layer_output_norm.bias    F32   384          50,662,144
+blk.2.layer_output_norm.weight  F32   384          50,663,680
+blk.2.ffn_down.bias             F32   384          50,665,216
+blk.2.ffn_down.weight           F16   1536 × 384   50,666,752
+blk.3.attn_output_norm.bias     F32   384          51,846,400
+blk.3.attn_output_norm.weight   F32   384          51,847,936
+blk.3.attn_output.bias          F32   384          51,849,472
+blk.3.attn_output.weight        F16   384 × 384    51,851,008
+blk.3.attn_k.bias               F32   384          52,145,920
+blk.3.attn_k.weight             F16   384 × 384    52,147,456
+blk.3.attn_q.bias               F32   384          52,442,368
+blk.3.attn_q.weight             F16   384 × 384    52,443,904
+blk.3.attn_v.bias               F32   384          52,738,816
+blk.3.attn_v.weight             F16   384 × 384    52,740,352
+blk.3.ffn_up.bias               F32   1536         53,035,264
+blk.3.ffn_up.weight             F16   384 × 1536   53,041,408
+blk.3.layer_output_norm.bias    F32   384          54,221,056
+blk.3.layer_output_norm.weight  F32   384          54,222,592
+blk.3.ffn_down.bias             F32   384          54,224,128
+blk.3.ffn_down.weight           F16   1536 × 384   54,225,664
+blk.4.attn_output_norm.bias     F32   384          55,405,312
+blk.4.attn_output_norm.weight   F32   384          55,406,848
+blk.4.attn_output.bias          F32   384          55,408,384
+blk.4.attn_output.weight        F16   384 × 384    55,409,920
+blk.4.attn_k.bias               F32   384          55,704,832
+blk.4.attn_k.weight             F16   384 × 384    55,706,368
+blk.4.attn_q.bias               F32   384          56,001,280
+blk.4.attn_q.weight             F16   384 × 384    56,002,816
+blk.4.attn_v.bias               F32   384          56,297,728
+blk.4.attn_v.weight             F16   384 × 384    56,299,264
+blk.4.ffn_up.bias               F32   1536         56,594,176
+blk.4.ffn_up.weight             F16   384 × 1536   56,600,320
+blk.4.layer_output_norm.bias    F32   384          57,779,968
+blk.4.layer_output_norm.weight  F32   384          57,781,504
+blk.4.ffn_down.bias             F32   384          57,783,040
+blk.4.ffn_down.weight           F16   1536 × 384   57,784,576
+blk.5.attn_output_norm.bias     F32   384          58,964,224
+blk.5.attn_output_norm.weight   F32   384          58,965,760
+blk.5.attn_output.bias          F32   384          58,967,296
+blk.5.attn_output.weight        F16   384 × 384    58,968,832
+blk.5.attn_k.bias               F32   384          59,263,744
+blk.5.attn_k.weight             F16   384 × 384    59,265,280
+blk.5.attn_q.bias               F32   384          59,560,192
+blk.5.attn_q.weight             F16   384 × 384    59,561,728
+blk.5.attn_v.bias               F32   384          59,856,640
+blk.5.attn_v.weight             F16   384 × 384    59,858,176
+blk.5.ffn_up.bias               F32   1536         60,153,088
+blk.5.ffn_up.weight             F16   384 × 1536   60,159,232
+blk.5.layer_output_norm.bias    F32   384          61,338,880
+blk.5.layer_output_norm.weight  F32   384          61,340,416
+blk.5.ffn_down.bias             F32   384          61,341,952
+blk.5.ffn_down.weight           F16   1536 × 384   61,343,488
+
+8. Size of remaining part of the file (tensor data)
+---------------------------------------------------
+60,749,568 B (57.94 MiB)  (bytes 1,773,568 to 62,523,136 of 62,523,136)
+
+9. Size of padding
+------------------
+19 B  (tensor infos end at byte 1,773,549; alignment 32 from default)

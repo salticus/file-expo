@@ -1,0 +1,485 @@
+
+1. Filename
+-----------
+File:        granite4--350m-h
+(does not follow the GGUF naming convention: needs at least BaseName-SizeLabel-Version.gguf)
+
+2. Magic number
+---------------
+'GGUF'  bytes: 0x47 0x47 0x55 0x46  (as little-endian uint32: 0x46554747)
+
+3. Version
+----------
+3  (little-endian; bytes: 03 00 00 00)
+
+4. Tensor count
+---------------
+402
+
+5. Metadata KV count
+--------------------
+47
+
+6. Metadata KV pairs
+--------------------
+general.architecture                             string         'granitehybrid'
+general.type                                     string         'model'
+general.name                                     string         'Granite 4.0 H 350m'
+general.basename                                 string         'granite-4.0-h'
+general.size_label                               string         '350M'
+general.license                                  string         'apache-2.0'
+general.base_model.count                         uint32         1
+general.base_model.0.name                        string         'Granite 4.0 H 350m Base'
+general.base_model.0.organization                string         'Ibm Granite'
+general.base_model.0.repo_url                    string         'https://huggingface.co/ibm-granite/granite-4.0-h-350m-base'
+general.tags                                     array[string]  ['language', 'granite-4.0']  (2 × string)
+granitehybrid.block_count                        uint32         32
+granitehybrid.context_length                     uint32         1048576
+granitehybrid.embedding_length                   uint32         768
+granitehybrid.feed_forward_length                uint32         2048
+granitehybrid.attention.head_count               uint32         12
+granitehybrid.attention.head_count_kv            array[int32]   [0, 0, 0, 0, 0, 0, 0, 0, … 24 more]  (32 × int32)
+granitehybrid.rope.freq_base                     float32        10000
+granitehybrid.attention.layer_norm_rms_epsilon   float32        1e-05
+granitehybrid.expert_count                       uint32         0
+granitehybrid.expert_used_count                  uint32         0
+granitehybrid.vocab_size                         uint32         100352
+granitehybrid.rope.dimension_count               uint32         64
+granitehybrid.attention.scale                    float32        0.015625
+granitehybrid.embedding_scale                    float32        12
+granitehybrid.residual_scale                     float32        0.246
+granitehybrid.logit_scale                        float32        3
+granitehybrid.expert_shared_feed_forward_length  uint32         2048
+granitehybrid.ssm.conv_kernel                    uint32         4
+granitehybrid.ssm.state_size                     uint32         128
+granitehybrid.ssm.group_count                    uint32         1
+granitehybrid.ssm.inner_size                     uint32         1536
+granitehybrid.ssm.time_step_rank                 uint32         48
+granitehybrid.rope.scaling.finetuned             bool           False
+tokenizer.ggml.model                             string         'gpt2'
+tokenizer.ggml.pre                               string         'dbrx'
+tokenizer.ggml.tokens                            array[string]  ['!', '"', '#', '$', '%', '&', "'", '(', … 100,344 more]  (100,352 × string)
+tokenizer.ggml.token_type                        array[int32]   [1, 1, 1, 1, 1, 1, 1, 1, … 100,344 more]  (100,352 × int32)
+tokenizer.ggml.merges                            array[string]  ['Ġ Ġ', 'ĠĠ ĠĠ', 'i n', 'Ġ t', 'ĠĠĠĠ ĠĠĠĠ', 'e r', 'ĠĠ Ġ', 'o n', … 99,992 more]  (100,000 × string)
+tokenizer.ggml.bos_token_id                      uint32         100257
+tokenizer.ggml.eos_token_id                      uint32         100257
+tokenizer.ggml.unknown_token_id                  uint32         100269
+tokenizer.ggml.padding_token_id                  uint32         100256
+tokenizer.ggml.add_bos_token                     bool           False
+tokenizer.chat_template                          string         "{%- set tools_system_message_prefix = 'You are a helpful assistant with access t…"
+general.quantization_version                     uint32         2
+general.file_type                                uint32         7
+
+7. Tensor info
+--------------
+name                       type  dimensions    file offset
+output_norm.weight         F32   768           3,570,848
+token_embd.weight          Q8_0  768 × 100352  3,573,920
+blk.0.attn_norm.weight     F32   768           85,461,152
+blk.0.ffn_down.weight      Q8_0  2048 × 768    85,464,224
+blk.0.ffn_gate.weight      Q8_0  768 × 2048    87,135,392
+blk.0.ffn_norm.weight      F32   768           88,806,560
+blk.0.ffn_up.weight        Q8_0  768 × 2048    88,809,632
+blk.0.ssm_a                F32   1 × 48        90,480,800
+blk.0.ssm_conv1d.bias      F32   1792          90,480,992
+blk.0.ssm_conv1d.weight    F32   4 × 1792      90,488,160
+blk.0.ssm_d                F32   1 × 48        90,516,832
+blk.0.ssm_dt.bias          F32   48            90,517,024
+blk.0.ssm_in.weight        Q8_0  768 × 3376    90,517,216
+blk.0.ssm_norm.weight      F32   1536          93,272,032
+blk.0.ssm_out.weight       Q8_0  1536 × 768    93,278,176
+blk.1.attn_norm.weight     F32   768           94,531,552
+blk.1.ffn_down.weight      Q8_0  2048 × 768    94,534,624
+blk.1.ffn_gate.weight      Q8_0  768 × 2048    96,205,792
+blk.1.ffn_norm.weight      F32   768           97,876,960
+blk.1.ffn_up.weight        Q8_0  768 × 2048    97,880,032
+blk.1.ssm_a                F32   1 × 48        99,551,200
+blk.1.ssm_conv1d.bias      F32   1792          99,551,392
+blk.1.ssm_conv1d.weight    F32   4 × 1792      99,558,560
+blk.1.ssm_d                F32   1 × 48        99,587,232
+blk.1.ssm_dt.bias          F32   48            99,587,424
+blk.1.ssm_in.weight        Q8_0  768 × 3376    99,587,616
+blk.1.ssm_norm.weight      F32   1536          102,342,432
+blk.1.ssm_out.weight       Q8_0  1536 × 768    102,348,576
+blk.2.attn_norm.weight     F32   768           103,601,952
+blk.2.ffn_down.weight      Q8_0  2048 × 768    103,605,024
+blk.2.ffn_gate.weight      Q8_0  768 × 2048    105,276,192
+blk.2.ffn_norm.weight      F32   768           106,947,360
+blk.2.ffn_up.weight        Q8_0  768 × 2048    106,950,432
+blk.2.ssm_a                F32   1 × 48        108,621,600
+blk.2.ssm_conv1d.bias      F32   1792          108,621,792
+blk.2.ssm_conv1d.weight    F32   4 × 1792      108,628,960
+blk.2.ssm_d                F32   1 × 48        108,657,632
+blk.2.ssm_dt.bias          F32   48            108,657,824
+blk.2.ssm_in.weight        Q8_0  768 × 3376    108,658,016
+blk.2.ssm_norm.weight      F32   1536          111,412,832
+blk.2.ssm_out.weight       Q8_0  1536 × 768    111,418,976
+blk.3.attn_norm.weight     F32   768           112,672,352
+blk.3.ffn_down.weight      Q8_0  2048 × 768    112,675,424
+blk.3.ffn_gate.weight      Q8_0  768 × 2048    114,346,592
+blk.3.ffn_norm.weight      F32   768           116,017,760
+blk.3.ffn_up.weight        Q8_0  768 × 2048    116,020,832
+blk.3.ssm_a                F32   1 × 48        117,692,000
+blk.3.ssm_conv1d.bias      F32   1792          117,692,192
+blk.3.ssm_conv1d.weight    F32   4 × 1792      117,699,360
+blk.3.ssm_d                F32   1 × 48        117,728,032
+blk.3.ssm_dt.bias          F32   48            117,728,224
+blk.3.ssm_in.weight        Q8_0  768 × 3376    117,728,416
+blk.3.ssm_norm.weight      F32   1536          120,483,232
+blk.3.ssm_out.weight       Q8_0  1536 × 768    120,489,376
+blk.4.attn_norm.weight     F32   768           121,742,752
+blk.4.ffn_down.weight      Q8_0  2048 × 768    121,745,824
+blk.4.ffn_gate.weight      Q8_0  768 × 2048    123,416,992
+blk.4.ffn_norm.weight      F32   768           125,088,160
+blk.4.ffn_up.weight        Q8_0  768 × 2048    125,091,232
+blk.4.ssm_a                F32   1 × 48        126,762,400
+blk.4.ssm_conv1d.bias      F32   1792          126,762,592
+blk.4.ssm_conv1d.weight    F32   4 × 1792      126,769,760
+blk.4.ssm_d                F32   1 × 48        126,798,432
+blk.4.ssm_dt.bias          F32   48            126,798,624
+blk.4.ssm_in.weight        Q8_0  768 × 3376    126,798,816
+blk.4.ssm_norm.weight      F32   1536          129,553,632
+blk.4.ssm_out.weight       Q8_0  1536 × 768    129,559,776
+blk.5.attn_norm.weight     F32   768           130,813,152
+blk.5.ffn_down.weight      Q8_0  2048 × 768    130,816,224
+blk.5.ffn_gate.weight      Q8_0  768 × 2048    132,487,392
+blk.5.ffn_norm.weight      F32   768           134,158,560
+blk.5.ffn_up.weight        Q8_0  768 × 2048    134,161,632
+blk.5.ssm_a                F32   1 × 48        135,832,800
+blk.5.ssm_conv1d.bias      F32   1792          135,832,992
+blk.5.ssm_conv1d.weight    F32   4 × 1792      135,840,160
+blk.5.ssm_d                F32   1 × 48        135,868,832
+blk.5.ssm_dt.bias          F32   48            135,869,024
+blk.5.ssm_in.weight        Q8_0  768 × 3376    135,869,216
+blk.5.ssm_norm.weight      F32   1536          138,624,032
+blk.5.ssm_out.weight       Q8_0  1536 × 768    138,630,176
+blk.6.attn_norm.weight     F32   768           139,883,552
+blk.6.ffn_down.weight      Q8_0  2048 × 768    139,886,624
+blk.6.ffn_gate.weight      Q8_0  768 × 2048    141,557,792
+blk.6.ffn_norm.weight      F32   768           143,228,960
+blk.6.ffn_up.weight        Q8_0  768 × 2048    143,232,032
+blk.6.ssm_a                F32   1 × 48        144,903,200
+blk.6.ssm_conv1d.bias      F32   1792          144,903,392
+blk.6.ssm_conv1d.weight    F32   4 × 1792      144,910,560
+blk.6.ssm_d                F32   1 × 48        144,939,232
+blk.6.ssm_dt.bias          F32   48            144,939,424
+blk.6.ssm_in.weight        Q8_0  768 × 3376    144,939,616
+blk.6.ssm_norm.weight      F32   1536          147,694,432
+blk.6.ssm_out.weight       Q8_0  1536 × 768    147,700,576
+blk.7.attn_norm.weight     F32   768           148,953,952
+blk.7.ffn_down.weight      Q8_0  2048 × 768    148,957,024
+blk.7.ffn_gate.weight      Q8_0  768 × 2048    150,628,192
+blk.7.ffn_norm.weight      F32   768           152,299,360
+blk.7.ffn_up.weight        Q8_0  768 × 2048    152,302,432
+blk.7.ssm_a                F32   1 × 48        153,973,600
+blk.7.ssm_conv1d.bias      F32   1792          153,973,792
+blk.7.ssm_conv1d.weight    F32   4 × 1792      153,980,960
+blk.7.ssm_d                F32   1 × 48        154,009,632
+blk.7.ssm_dt.bias          F32   48            154,009,824
+blk.7.ssm_in.weight        Q8_0  768 × 3376    154,010,016
+blk.7.ssm_norm.weight      F32   1536          156,764,832
+blk.7.ssm_out.weight       Q8_0  1536 × 768    156,770,976
+blk.8.attn_norm.weight     F32   768           158,024,352
+blk.8.ffn_down.weight      Q8_0  2048 × 768    158,027,424
+blk.8.ffn_gate.weight      Q8_0  768 × 2048    159,698,592
+blk.8.ffn_norm.weight      F32   768           161,369,760
+blk.8.ffn_up.weight        Q8_0  768 × 2048    161,372,832
+blk.8.ssm_a                F32   1 × 48        163,044,000
+blk.8.ssm_conv1d.bias      F32   1792          163,044,192
+blk.8.ssm_conv1d.weight    F32   4 × 1792      163,051,360
+blk.8.ssm_d                F32   1 × 48        163,080,032
+blk.8.ssm_dt.bias          F32   48            163,080,224
+blk.8.ssm_in.weight        Q8_0  768 × 3376    163,080,416
+blk.8.ssm_norm.weight      F32   1536          165,835,232
+blk.8.ssm_out.weight       Q8_0  1536 × 768    165,841,376
+blk.9.attn_norm.weight     F32   768           167,094,752
+blk.9.ffn_down.weight      Q8_0  2048 × 768    167,097,824
+blk.9.ffn_gate.weight      Q8_0  768 × 2048    168,768,992
+blk.9.ffn_norm.weight      F32   768           170,440,160
+blk.9.ffn_up.weight        Q8_0  768 × 2048    170,443,232
+blk.9.ssm_a                F32   1 × 48        172,114,400
+blk.9.ssm_conv1d.bias      F32   1792          172,114,592
+blk.9.ssm_conv1d.weight    F32   4 × 1792      172,121,760
+blk.9.ssm_d                F32   1 × 48        172,150,432
+blk.9.ssm_dt.bias          F32   48            172,150,624
+blk.9.ssm_in.weight        Q8_0  768 × 3376    172,150,816
+blk.9.ssm_norm.weight      F32   1536          174,905,632
+blk.9.ssm_out.weight       Q8_0  1536 × 768    174,911,776
+blk.10.attn_k.weight       Q8_0  768 × 256     176,165,152
+blk.10.attn_norm.weight    F32   768           176,374,048
+blk.10.attn_output.weight  Q8_0  768 × 768     176,377,120
+blk.10.attn_q.weight       Q8_0  768 × 768     177,003,808
+blk.10.attn_v.weight       Q8_0  768 × 256     177,630,496
+blk.10.ffn_down.weight     Q8_0  2048 × 768    177,839,392
+blk.10.ffn_gate.weight     Q8_0  768 × 2048    179,510,560
+blk.10.ffn_norm.weight     F32   768           181,181,728
+blk.10.ffn_up.weight       Q8_0  768 × 2048    181,184,800
+blk.11.attn_norm.weight    F32   768           182,855,968
+blk.11.ffn_down.weight     Q8_0  2048 × 768    182,859,040
+blk.11.ffn_gate.weight     Q8_0  768 × 2048    184,530,208
+blk.11.ffn_norm.weight     F32   768           186,201,376
+blk.11.ffn_up.weight       Q8_0  768 × 2048    186,204,448
+blk.11.ssm_a               F32   1 × 48        187,875,616
+blk.11.ssm_conv1d.bias     F32   1792          187,875,808
+blk.11.ssm_conv1d.weight   F32   4 × 1792      187,882,976
+blk.11.ssm_d               F32   1 × 48        187,911,648
+blk.11.ssm_dt.bias         F32   48            187,911,840
+blk.11.ssm_in.weight       Q8_0  768 × 3376    187,912,032
+blk.11.ssm_norm.weight     F32   1536          190,666,848
+blk.11.ssm_out.weight      Q8_0  1536 × 768    190,672,992
+blk.12.attn_norm.weight    F32   768           191,926,368
+blk.12.ffn_down.weight     Q8_0  2048 × 768    191,929,440
+blk.12.ffn_gate.weight     Q8_0  768 × 2048    193,600,608
+blk.12.ffn_norm.weight     F32   768           195,271,776
+blk.12.ffn_up.weight       Q8_0  768 × 2048    195,274,848
+blk.12.ssm_a               F32   1 × 48        196,946,016
+blk.12.ssm_conv1d.bias     F32   1792          196,946,208
+blk.12.ssm_conv1d.weight   F32   4 × 1792      196,953,376
+blk.12.ssm_d               F32   1 × 48        196,982,048
+blk.12.ssm_dt.bias         F32   48            196,982,240
+blk.12.ssm_in.weight       Q8_0  768 × 3376    196,982,432
+blk.12.ssm_norm.weight     F32   1536          199,737,248
+blk.12.ssm_out.weight      Q8_0  1536 × 768    199,743,392
+blk.13.attn_k.weight       Q8_0  768 × 256     200,996,768
+blk.13.attn_norm.weight    F32   768           201,205,664
+blk.13.attn_output.weight  Q8_0  768 × 768     201,208,736
+blk.13.attn_q.weight       Q8_0  768 × 768     201,835,424
+blk.13.attn_v.weight       Q8_0  768 × 256     202,462,112
+blk.13.ffn_down.weight     Q8_0  2048 × 768    202,671,008
+blk.13.ffn_gate.weight     Q8_0  768 × 2048    204,342,176
+blk.13.ffn_norm.weight     F32   768           206,013,344
+blk.13.ffn_up.weight       Q8_0  768 × 2048    206,016,416
+blk.14.attn_norm.weight    F32   768           207,687,584
+blk.14.ffn_down.weight     Q8_0  2048 × 768    207,690,656
+blk.14.ffn_gate.weight     Q8_0  768 × 2048    209,361,824
+blk.14.ffn_norm.weight     F32   768           211,032,992
+blk.14.ffn_up.weight       Q8_0  768 × 2048    211,036,064
+blk.14.ssm_a               F32   1 × 48        212,707,232
+blk.14.ssm_conv1d.bias     F32   1792          212,707,424
+blk.14.ssm_conv1d.weight   F32   4 × 1792      212,714,592
+blk.14.ssm_d               F32   1 × 48        212,743,264
+blk.14.ssm_dt.bias         F32   48            212,743,456
+blk.14.ssm_in.weight       Q8_0  768 × 3376    212,743,648
+blk.14.ssm_norm.weight     F32   1536          215,498,464
+blk.14.ssm_out.weight      Q8_0  1536 × 768    215,504,608
+blk.15.attn_norm.weight    F32   768           216,757,984
+blk.15.ffn_down.weight     Q8_0  2048 × 768    216,761,056
+blk.15.ffn_gate.weight     Q8_0  768 × 2048    218,432,224
+blk.15.ffn_norm.weight     F32   768           220,103,392
+blk.15.ffn_up.weight       Q8_0  768 × 2048    220,106,464
+blk.15.ssm_a               F32   1 × 48        221,777,632
+blk.15.ssm_conv1d.bias     F32   1792          221,777,824
+blk.15.ssm_conv1d.weight   F32   4 × 1792      221,784,992
+blk.15.ssm_d               F32   1 × 48        221,813,664
+blk.15.ssm_dt.bias         F32   48            221,813,856
+blk.15.ssm_in.weight       Q8_0  768 × 3376    221,814,048
+blk.15.ssm_norm.weight     F32   1536          224,568,864
+blk.15.ssm_out.weight      Q8_0  1536 × 768    224,575,008
+blk.16.attn_norm.weight    F32   768           225,828,384
+blk.16.ffn_down.weight     Q8_0  2048 × 768    225,831,456
+blk.16.ffn_gate.weight     Q8_0  768 × 2048    227,502,624
+blk.16.ffn_norm.weight     F32   768           229,173,792
+blk.16.ffn_up.weight       Q8_0  768 × 2048    229,176,864
+blk.16.ssm_a               F32   1 × 48        230,848,032
+blk.16.ssm_conv1d.bias     F32   1792          230,848,224
+blk.16.ssm_conv1d.weight   F32   4 × 1792      230,855,392
+blk.16.ssm_d               F32   1 × 48        230,884,064
+blk.16.ssm_dt.bias         F32   48            230,884,256
+blk.16.ssm_in.weight       Q8_0  768 × 3376    230,884,448
+blk.16.ssm_norm.weight     F32   1536          233,639,264
+blk.16.ssm_out.weight      Q8_0  1536 × 768    233,645,408
+blk.17.attn_k.weight       Q8_0  768 × 256     234,898,784
+blk.17.attn_norm.weight    F32   768           235,107,680
+blk.17.attn_output.weight  Q8_0  768 × 768     235,110,752
+blk.17.attn_q.weight       Q8_0  768 × 768     235,737,440
+blk.17.attn_v.weight       Q8_0  768 × 256     236,364,128
+blk.17.ffn_down.weight     Q8_0  2048 × 768    236,573,024
+blk.17.ffn_gate.weight     Q8_0  768 × 2048    238,244,192
+blk.17.ffn_norm.weight     F32   768           239,915,360
+blk.17.ffn_up.weight       Q8_0  768 × 2048    239,918,432
+blk.18.attn_norm.weight    F32   768           241,589,600
+blk.18.ffn_down.weight     Q8_0  2048 × 768    241,592,672
+blk.18.ffn_gate.weight     Q8_0  768 × 2048    243,263,840
+blk.18.ffn_norm.weight     F32   768           244,935,008
+blk.18.ffn_up.weight       Q8_0  768 × 2048    244,938,080
+blk.18.ssm_a               F32   1 × 48        246,609,248
+blk.18.ssm_conv1d.bias     F32   1792          246,609,440
+blk.18.ssm_conv1d.weight   F32   4 × 1792      246,616,608
+blk.18.ssm_d               F32   1 × 48        246,645,280
+blk.18.ssm_dt.bias         F32   48            246,645,472
+blk.18.ssm_in.weight       Q8_0  768 × 3376    246,645,664
+blk.18.ssm_norm.weight     F32   1536          249,400,480
+blk.18.ssm_out.weight      Q8_0  1536 × 768    249,406,624
+blk.19.attn_norm.weight    F32   768           250,660,000
+blk.19.ffn_down.weight     Q8_0  2048 × 768    250,663,072
+blk.19.ffn_gate.weight     Q8_0  768 × 2048    252,334,240
+blk.19.ffn_norm.weight     F32   768           254,005,408
+blk.19.ffn_up.weight       Q8_0  768 × 2048    254,008,480
+blk.19.ssm_a               F32   1 × 48        255,679,648
+blk.19.ssm_conv1d.bias     F32   1792          255,679,840
+blk.19.ssm_conv1d.weight   F32   4 × 1792      255,687,008
+blk.19.ssm_d               F32   1 × 48        255,715,680
+blk.19.ssm_dt.bias         F32   48            255,715,872
+blk.19.ssm_in.weight       Q8_0  768 × 3376    255,716,064
+blk.19.ssm_norm.weight     F32   1536          258,470,880
+blk.19.ssm_out.weight      Q8_0  1536 × 768    258,477,024
+blk.20.attn_norm.weight    F32   768           259,730,400
+blk.20.ffn_down.weight     Q8_0  2048 × 768    259,733,472
+blk.20.ffn_gate.weight     Q8_0  768 × 2048    261,404,640
+blk.20.ffn_norm.weight     F32   768           263,075,808
+blk.20.ffn_up.weight       Q8_0  768 × 2048    263,078,880
+blk.20.ssm_a               F32   1 × 48        264,750,048
+blk.20.ssm_conv1d.bias     F32   1792          264,750,240
+blk.20.ssm_conv1d.weight   F32   4 × 1792      264,757,408
+blk.20.ssm_d               F32   1 × 48        264,786,080
+blk.20.ssm_dt.bias         F32   48            264,786,272
+blk.20.ssm_in.weight       Q8_0  768 × 3376    264,786,464
+blk.20.ssm_norm.weight     F32   1536          267,541,280
+blk.20.ssm_out.weight      Q8_0  1536 × 768    267,547,424
+blk.21.attn_norm.weight    F32   768           268,800,800
+blk.21.ffn_down.weight     Q8_0  2048 × 768    268,803,872
+blk.21.ffn_gate.weight     Q8_0  768 × 2048    270,475,040
+blk.21.ffn_norm.weight     F32   768           272,146,208
+blk.21.ffn_up.weight       Q8_0  768 × 2048    272,149,280
+blk.21.ssm_a               F32   1 × 48        273,820,448
+blk.21.ssm_conv1d.bias     F32   1792          273,820,640
+blk.21.ssm_conv1d.weight   F32   4 × 1792      273,827,808
+blk.21.ssm_d               F32   1 × 48        273,856,480
+blk.21.ssm_dt.bias         F32   48            273,856,672
+blk.21.ssm_in.weight       Q8_0  768 × 3376    273,856,864
+blk.21.ssm_norm.weight     F32   1536          276,611,680
+blk.21.ssm_out.weight      Q8_0  1536 × 768    276,617,824
+blk.22.attn_norm.weight    F32   768           277,871,200
+blk.22.ffn_down.weight     Q8_0  2048 × 768    277,874,272
+blk.22.ffn_gate.weight     Q8_0  768 × 2048    279,545,440
+blk.22.ffn_norm.weight     F32   768           281,216,608
+blk.22.ffn_up.weight       Q8_0  768 × 2048    281,219,680
+blk.22.ssm_a               F32   1 × 48        282,890,848
+blk.22.ssm_conv1d.bias     F32   1792          282,891,040
+blk.22.ssm_conv1d.weight   F32   4 × 1792      282,898,208
+blk.22.ssm_d               F32   1 × 48        282,926,880
+blk.22.ssm_dt.bias         F32   48            282,927,072
+blk.22.ssm_in.weight       Q8_0  768 × 3376    282,927,264
+blk.22.ssm_norm.weight     F32   1536          285,682,080
+blk.22.ssm_out.weight      Q8_0  1536 × 768    285,688,224
+blk.23.attn_norm.weight    F32   768           286,941,600
+blk.23.ffn_down.weight     Q8_0  2048 × 768    286,944,672
+blk.23.ffn_gate.weight     Q8_0  768 × 2048    288,615,840
+blk.23.ffn_norm.weight     F32   768           290,287,008
+blk.23.ffn_up.weight       Q8_0  768 × 2048    290,290,080
+blk.23.ssm_a               F32   1 × 48        291,961,248
+blk.23.ssm_conv1d.bias     F32   1792          291,961,440
+blk.23.ssm_conv1d.weight   F32   4 × 1792      291,968,608
+blk.23.ssm_d               F32   1 × 48        291,997,280
+blk.23.ssm_dt.bias         F32   48            291,997,472
+blk.23.ssm_in.weight       Q8_0  768 × 3376    291,997,664
+blk.23.ssm_norm.weight     F32   1536          294,752,480
+blk.23.ssm_out.weight      Q8_0  1536 × 768    294,758,624
+blk.24.attn_norm.weight    F32   768           296,012,000
+blk.24.ffn_down.weight     Q8_0  2048 × 768    296,015,072
+blk.24.ffn_gate.weight     Q8_0  768 × 2048    297,686,240
+blk.24.ffn_norm.weight     F32   768           299,357,408
+blk.24.ffn_up.weight       Q8_0  768 × 2048    299,360,480
+blk.24.ssm_a               F32   1 × 48        301,031,648
+blk.24.ssm_conv1d.bias     F32   1792          301,031,840
+blk.24.ssm_conv1d.weight   F32   4 × 1792      301,039,008
+blk.24.ssm_d               F32   1 × 48        301,067,680
+blk.24.ssm_dt.bias         F32   48            301,067,872
+blk.24.ssm_in.weight       Q8_0  768 × 3376    301,068,064
+blk.24.ssm_norm.weight     F32   1536          303,822,880
+blk.24.ssm_out.weight      Q8_0  1536 × 768    303,829,024
+blk.25.attn_norm.weight    F32   768           305,082,400
+blk.25.ffn_down.weight     Q8_0  2048 × 768    305,085,472
+blk.25.ffn_gate.weight     Q8_0  768 × 2048    306,756,640
+blk.25.ffn_norm.weight     F32   768           308,427,808
+blk.25.ffn_up.weight       Q8_0  768 × 2048    308,430,880
+blk.25.ssm_a               F32   1 × 48        310,102,048
+blk.25.ssm_conv1d.bias     F32   1792          310,102,240
+blk.25.ssm_conv1d.weight   F32   4 × 1792      310,109,408
+blk.25.ssm_d               F32   1 × 48        310,138,080
+blk.25.ssm_dt.bias         F32   48            310,138,272
+blk.25.ssm_in.weight       Q8_0  768 × 3376    310,138,464
+blk.25.ssm_norm.weight     F32   1536          312,893,280
+blk.25.ssm_out.weight      Q8_0  1536 × 768    312,899,424
+blk.26.attn_norm.weight    F32   768           314,152,800
+blk.26.ffn_down.weight     Q8_0  2048 × 768    314,155,872
+blk.26.ffn_gate.weight     Q8_0  768 × 2048    315,827,040
+blk.26.ffn_norm.weight     F32   768           317,498,208
+blk.26.ffn_up.weight       Q8_0  768 × 2048    317,501,280
+blk.26.ssm_a               F32   1 × 48        319,172,448
+blk.26.ssm_conv1d.bias     F32   1792          319,172,640
+blk.26.ssm_conv1d.weight   F32   4 × 1792      319,179,808
+blk.26.ssm_d               F32   1 × 48        319,208,480
+blk.26.ssm_dt.bias         F32   48            319,208,672
+blk.26.ssm_in.weight       Q8_0  768 × 3376    319,208,864
+blk.26.ssm_norm.weight     F32   1536          321,963,680
+blk.26.ssm_out.weight      Q8_0  1536 × 768    321,969,824
+blk.27.attn_k.weight       Q8_0  768 × 256     323,223,200
+blk.27.attn_norm.weight    F32   768           323,432,096
+blk.27.attn_output.weight  Q8_0  768 × 768     323,435,168
+blk.27.attn_q.weight       Q8_0  768 × 768     324,061,856
+blk.27.attn_v.weight       Q8_0  768 × 256     324,688,544
+blk.27.ffn_down.weight     Q8_0  2048 × 768    324,897,440
+blk.27.ffn_gate.weight     Q8_0  768 × 2048    326,568,608
+blk.27.ffn_norm.weight     F32   768           328,239,776
+blk.27.ffn_up.weight       Q8_0  768 × 2048    328,242,848
+blk.28.attn_norm.weight    F32   768           329,914,016
+blk.28.ffn_down.weight     Q8_0  2048 × 768    329,917,088
+blk.28.ffn_gate.weight     Q8_0  768 × 2048    331,588,256
+blk.28.ffn_norm.weight     F32   768           333,259,424
+blk.28.ffn_up.weight       Q8_0  768 × 2048    333,262,496
+blk.28.ssm_a               F32   1 × 48        334,933,664
+blk.28.ssm_conv1d.bias     F32   1792          334,933,856
+blk.28.ssm_conv1d.weight   F32   4 × 1792      334,941,024
+blk.28.ssm_d               F32   1 × 48        334,969,696
+blk.28.ssm_dt.bias         F32   48            334,969,888
+blk.28.ssm_in.weight       Q8_0  768 × 3376    334,970,080
+blk.28.ssm_norm.weight     F32   1536          337,724,896
+blk.28.ssm_out.weight      Q8_0  1536 × 768    337,731,040
+blk.29.attn_norm.weight    F32   768           338,984,416
+blk.29.ffn_down.weight     Q8_0  2048 × 768    338,987,488
+blk.29.ffn_gate.weight     Q8_0  768 × 2048    340,658,656
+blk.29.ffn_norm.weight     F32   768           342,329,824
+blk.29.ffn_up.weight       Q8_0  768 × 2048    342,332,896
+blk.29.ssm_a               F32   1 × 48        344,004,064
+blk.29.ssm_conv1d.bias     F32   1792          344,004,256
+blk.29.ssm_conv1d.weight   F32   4 × 1792      344,011,424
+blk.29.ssm_d               F32   1 × 48        344,040,096
+blk.29.ssm_dt.bias         F32   48            344,040,288
+blk.29.ssm_in.weight       Q8_0  768 × 3376    344,040,480
+blk.29.ssm_norm.weight     F32   1536          346,795,296
+blk.29.ssm_out.weight      Q8_0  1536 × 768    346,801,440
+blk.30.attn_norm.weight    F32   768           348,054,816
+blk.30.ffn_down.weight     Q8_0  2048 × 768    348,057,888
+blk.30.ffn_gate.weight     Q8_0  768 × 2048    349,729,056
+blk.30.ffn_norm.weight     F32   768           351,400,224
+blk.30.ffn_up.weight       Q8_0  768 × 2048    351,403,296
+blk.30.ssm_a               F32   1 × 48        353,074,464
+blk.30.ssm_conv1d.bias     F32   1792          353,074,656
+blk.30.ssm_conv1d.weight   F32   4 × 1792      353,081,824
+blk.30.ssm_d               F32   1 × 48        353,110,496
+blk.30.ssm_dt.bias         F32   48            353,110,688
+blk.30.ssm_in.weight       Q8_0  768 × 3376    353,110,880
+blk.30.ssm_norm.weight     F32   1536          355,865,696
+blk.30.ssm_out.weight      Q8_0  1536 × 768    355,871,840
+blk.31.attn_norm.weight    F32   768           357,125,216
+blk.31.ffn_down.weight     Q8_0  2048 × 768    357,128,288
+blk.31.ffn_gate.weight     Q8_0  768 × 2048    358,799,456
+blk.31.ffn_norm.weight     F32   768           360,470,624
+blk.31.ffn_up.weight       Q8_0  768 × 2048    360,473,696
+blk.31.ssm_a               F32   1 × 48        362,144,864
+blk.31.ssm_conv1d.bias     F32   1792          362,145,056
+blk.31.ssm_conv1d.weight   F32   4 × 1792      362,152,224
+blk.31.ssm_d               F32   1 × 48        362,180,896
+blk.31.ssm_dt.bias         F32   48            362,181,088
+blk.31.ssm_in.weight       Q8_0  768 × 3376    362,181,280
+blk.31.ssm_norm.weight     F32   1536          364,936,096
+blk.31.ssm_out.weight      Q8_0  1536 × 768    364,942,240
+
+8. Size of remaining part of the file (tensor data)
+---------------------------------------------------
+362,624,768 B (345.83 MiB)  (bytes 3,570,848 to 366,195,616 of 366,195,616)
+
+9. Size of padding
+------------------
+27 B  (tensor infos end at byte 3,570,821; alignment 32 from default)
