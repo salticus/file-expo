@@ -1,0 +1,11 @@
+Goal: display parts of a GGUF file.
+
+Example File: ./models/granite-embedding-30m
+
+Language: Python
+
+Python Package: gguf
+
+Tools: uv
+
+A previous parser exists in gguf_summary.py. Do not read it or refer to it. It was likely redoing much of what is built into the gguf package.

@@ -1,0 +1,19 @@
+
+Reference: specs/gguf.md
+
+Goal: display a summary of a GGUF model file.
+
+Tools: uv
+
+Parts to display:
+
+1. Filename: Given a path to a GGUF file, parse the name of the file according to the naming convention. List each part on a separate line, with a label naming that part.
+
+2. magic number
+3. version
+4. tensor count 
+5. metadata_kc_count
+6. metadata kv pairs
+7. tensor info
+8. size of remaining part of the file
+9. size of padding

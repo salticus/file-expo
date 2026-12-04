@@ -1,0 +1,63 @@
+ ▐▛███▛█   Claude Code v2.1.336
+▝▜██████▀  Sonnet 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/Documents/Projects/FileEncodingAnimation
+
+
+❯ /clear                                                                        
+
+❯ The file /usr/share/ollama/.ollama/models/blobs/sha256-b4bff7b70b564130d0b58d 
+  a27a04a04e97143106fb0185e65a0c855db6999fdf                                    
+                                                                                
+  Has the following information:                                                
+                                                                                
+  {"model_format":"gguf","model_family":"bert","model_families":["bert"],"model 
+  _type":"30.15M","file_type":"F16","architecture":"amd64","os":"linux","rootfs 
+  ":{"type":"layers","diff_ids":["sha256:27d24c87a53d110b95abecbff83f966206857a 
+  9dc0ba1efd336d08dbd0afc833","sha256:492069a62c2545ecde9f8cbc5c3d46adadaa3f95c 
+  0e1f68aea7ed2cca548484b"]}}                                                   
+                                                                                
+  How to dump the entire gguf file?                                             
+
+● The blob you pasted is the model's config JSON, not the GGUF. The GGUF is the
+  layer with media type application/vnd.ollama.image.model in the manifest.
+
+  1. Find the GGUF blob
+
+  # the manifest lists each layer's digest
+  cat /usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/<mod
+  el>/<tag> | python3 -m json.tool
+  # or
+  ollama show <model> --modelfile   # the FROM line points at the blob path
+
+  The image.model layer's digest, with : replaced by -, is the file in blobs/.
+  For example, sha256-<digest>.
+
+  2. Dump it
+
+  pip install gguf
+  gguf-dump /usr/share/ollama/.ollama/models/blobs/sha256-<digest>
+
+  This prints the header, all KV metadata (including the full tokenizer vocab),
+  and the tensor table with name, shape, type and offset. Useful flags:
+
+  - --no-tensors prints metadata only.
+  - --json gives machine-readable output.
+  - --markdown gives a table.
+
+  For a bert model like this one (30M, F16), the output is small enough to pipe
+  to a file:
+
+  gguf-dump <blob> > dump.txt
+
+  3. Dump the raw tensor data (programmatically)
+
+  from gguf import GGUFReader
+  r = GGUFReader("<blob>")
+  for k, f in r.fields.items(): print(k, f.contents())   # metadata
+  for t in r.tensors: print(t.name, t.shape, t.tensor_type, t.data_offset)
+  # t.data is a numpy array of the tensor's weights
+
+  You can also use xxd <blob> | head for a raw hex view of the header. Your repo
+  already has gguf_summary.py, which may cover part of this.
+
+✻ Cooked for 6s · done 5:14 PM
