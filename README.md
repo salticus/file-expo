@@ -2,6 +2,8 @@
 
 Display the contents of a binary file in color, with explanations of the file type.
 
+---
+Refined: display a summary of an LLM file. Explain the purpose of various sections. Allow comparison to other LLM file formats.
 Quickstart:
 
     uv run ./fileviz.py ./testfiles/hello-world-ascii
@@ -21,6 +23,7 @@ Show the parts of a GGUF file (header, metadata, tensor info, tensor data) and t
 # Requirements
 
 uv https://docs.astral.sh/uv/getting-started/installation/
+
 
 
 # Goals
@@ -46,4 +49,10 @@ Some references:
 ### GGUF
 
 [gguf spec]: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+
+
+# Searching for models on hugging face
+
+Update parameters directly in the URL. To find all models created by microsoft that have an ONNX format in their repository, use query parameters "author=microsoft&library=onnx"
+Example full URL: https://huggingface.co/models?author=microsoft&library=onnx
 
