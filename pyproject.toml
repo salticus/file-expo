@@ -5,5 +5,6 @@ description = "Animate a text file from hex bytes into its ASCII characters"
 requires-python = ">=3.12"
 dependencies = [
     "gguf>=0.19.0",
+    "onnx>=1.23.2",
     "pygame-ce>=2.5.8",
 ]

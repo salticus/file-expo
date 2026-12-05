@@ -20,6 +20,12 @@ Show the parts of a GGUF file (header, metadata, tensor info, tensor data) and t
     uv run ./gguf_parts.py ./models/granite-embedding-30m --part metadata --key tokenizer
     uv run ./gguf_parts.py ./models/granite-embedding-30m --part tensors --key blk.0 --hex 32
 
+Show the parts of an ONNX file (model fields, graph inputs/outputs, nodes, initializers) and the byte range of each:
+
+    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.onnx
+    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.onnx --part layout
+    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.onnx --part initializers --key encoder.layer.0. --hex 32
+
 # Requirements
 
 uv https://docs.astral.sh/uv/getting-started/installation/

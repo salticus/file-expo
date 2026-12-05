@@ -1,0 +1,326 @@
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/Documents/Projects/FileEncodingAnimation
+
+
+❯ /clear                                                                        
+
+❯ @prompts/4-onnx-summary                                                       
+  ⎿  Read prompts/4-onnx-summary (11 lines)
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● The prompt seems copied from an earlier one: the model is a GGUF file that the
+  gguf package can't read, so I'm writing the script for the ONNX file
+  microsoft--layoutlmv3-base.onnx with the onnx package, following the CLI style
+  of gguf_parts.py. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I'll add the onnx package. Then I'll check how the LayoutLMv3 file is laid out
+  before writing the script.
+
+● Bash(uv add onnx 2>&1 | tail -3 && uv run python -c "
+      import onnx…)
+  ⎿   + onnx==1.23.2
+      + protobuf==7.36.2
+      + typing-extensions==4.16.0
+     … +87 lines (ctrl+o to expand)
+  ⎿  Updated pyproject.toml +1
+       5  requires-python = ">=3.12"
+       6  dependencies = [
+       7      "gguf>=0.19.0",
+       8 +    "onnx>=1.23.2",                                            
+       9      "pygame-ce>=2.5.8",
+      10  ]
+  ⎿  Updated uv.lock +98
+       1  version = 1
+       2  revision = 5
+       3  requires-python = ">=3.12"
+       4 +resolution-markers = [                                         
+       5 +    "python_full_version >= '3.14'",                           
+       6 +    "python_full_version == '3.13.*'",                         
+       7 +    "python_full_version < '3.13'",                            
+       8 +]                                                              
+       9 
+      10  [[package]]
+      11  name = "certifi"
+     ...
+      162  source = { virtual = "." }
+      163  dependencies = [
+      164      { name = "gguf" },
+      165 +    { name = "onnx" },                                        
+      166      { name = "pygame-ce" },
+      167  ]
+      168 
+      169  [package.metadata]
+      170  requires-dist = [
+      171      { name = "gguf", specifier = ">=0.19.0" },
+      172 +    { name = "onnx", specifier = ">=1.23.2" },                
+      173      { name = "pygame-ce", specifier = ">=2.5.8" },
+      174  ]
+      175 
+     ...
+      197      { url = "https://files.pythonhosted.org/packages/58/a2/bb0
+           81bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna
+           -3.20-py3-none-any.whl", hash = "sha256:ab7ae7122974553370f0bd
+           b919e1a960b2cd1bc1ef0276416d896db81c14582c", size = 69583, upl
+           oad-time = "2026-09-17T14:11:03.168Z" },
+      198  ]
+      199 
+      200 +[[package]]                                                   
+      201 +name = "ml-dtypes"                                            
+      202 +version = "0.7.0"                                             
+      203 +source = { registry = "https://pypi.org/simple" }             
+      204 +dependencies = [                                              
+      205 +    { name = "numpy" },                                       
+      206 +]                                                             
+      207 +sdist = { url = "https://files.pythonhosted.org/packages/bc/2d
+          +/4ce5532f433dfae6dc96ed4abd7a0e18106a63666bce8eb878d9ffdc0610/
+          +ml_dtypes-0.7.0.tar.gz", hash = "sha256:67fd890fb09d1e068cfe1b
+          +4dc8e204430ae7632102b4a4f854b093b6f02b3950", size = 4353024, u
+          +pload-time = "2026-11-16T16:21:26.657Z" }                     
+      208 +wheels = [                                                    
+      209 +    { url = "https://files.pythonhosted.org/packages/6c/e4/5c1
+          +579cfac55dab603df1870be84fc270df32c1e81b96314976bf5814b26/ml_d
+          +types-0.7.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "
+          +sha256:3cfe29fc79a00f4555c5319a32c549c10ec075ec888974ab4c0a595
+          +98e1f0f48", size = 738779, upload-time = "2026-11-16T16:20:39.
+          +543Z" },                                                      
+      210 +    { url = "https://files.pythonhosted.org/packages/9b/7c/39d
+          +d1b5b4458ea1c6d52f5161d92e78e723c05a33c172359dd420ca388be/ml_d
+          +types-0.7.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_
+          +aarch64.whl", hash = "sha256:7366e3ac8630e2bb35e67945391889225
+          +e2221c581c0831ec01a8cf50de3461a", size = 436741, upload-time =
+          + "2026-11-16T16:20:41.443Z" },                                
+      211 +    { url = "https://files.pythonhosted.org/packages/98/cc/d69
+          +49ae90ff708e8b9f1889f4e6bdb74c31b2603fa29936a97b52dd784fa/ml_d
+          +types-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x
+          +86_64.whl", hash = "sha256:3c4e47f553a04d33886160a9600e2313e5b
+          +ee8c1c3da997baa23c8fecbfab189", size = 463670, upload-time = "
+          +2026-11-16T16:20:42.875Z" },                                  
+     … +94 lines (ctrl+o to expand)
+
+● The file is a plain protobuf with weights stored inline, so I'll write a small
+  wire-format walker to locate the byte ranges, since onnx doesn't report them.
+  · summary
+
+● Write(onnx_parts.py)
+  ⎿  Wrote 326 lines to onnx_parts.py
+       1 """Display the parts of an ONNX file, with the byte range each p
+         art occupies.
+       2 
+       3 An ONNX file is a single protobuf `ModelProto` message. Protobuf
+          has no
+       4 header or magic number: the file is a sequence of fields, each a
+          varint tag
+       5 (field number + wire type) followed by its value. The interestin
+         g fields are:
+       6 
+     … +320 lines (ctrl+o to expand)
+
+● I'll simplify the header loop before running it:
+
+● Update(onnx_parts.py)
+  ⎿  Added 7 lines, removed 13 lines
+      186      m = f.model
+      187      print("== model fields")
+      188      for fld in f.top:
+      189 -        if fld.number == GRAPH:                               
+      190 -            continue                                          
+      189          name = MODEL_FIELDS.get(fld.number, f"field {fld.numbe
+           r}")
+      192 -        if name == "opset_import":                            
+      193 -            value = None  # listed below, in file order       
+      194 -        elif name == "metadata_props":                        
+      195 -            value = None                                      
+      196 -        else:                                                 
+      197 -            value = getattr(m, name, None)                    
+      198 -        if value is not None:                                 
+      199 -            text = repr(value) if isinstance(value, str) else 
+          -str(value)                                                    
+      200 -            print(f"  {name:<18} {text:<20} {span(fld.start, f
+          -ld.size)}")                                                   
+      201 -            if args.hex:                                      
+      202 -                hexdump(f.buf[fld.start : fld.end], fld.start,
+          - args.hex)                                                    
+      190 +        if name in ("graph", "opset_import", "metadata_props")
+          + or not hasattr(m, name):                                     
+      191 +            continue  # graph, opsets and metadata are listed 
+          +below                                                         
+      192 +        value = getattr(m, name)                              
+      193 +        text = repr(value) if isinstance(value, str) else str(
+          +value)                                                        
+      194 +        print(f"  {name:<18} {text:<20} {span(fld.start, fld.s
+          +ize)}")                                                       
+      195 +        if args.hex:                                          
+      196 +            hexdump(f.buf[fld.start : fld.end], fld.start, arg
+          +s.hex)                                                        
+      197 
+      198      for op, fld in zip(m.opset_import, by_number(f.top, MODEL_
+           FIELDS_BY_NAME["opset_import"])):
+      199          print(f"  {'opset_import':<18} {(op.domain or 'ai.onnx
+           ') + ' v' + str(op.version):<20} {span(fld.start, fld.size)}")
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● It works, and a GGUF file is rejected cleanly. I'll add a README entry and
+  save example output next to the GGUF ones.
+
+● Bash(python3 - <<'EOF'
+      p='README.md'; s=open(p).read()…)
+  ⎿  223:        print(f"{'' if kind == 'input' else chr(10)}== graph {kind
+     }s  {len(pairs)}")
+       graph              'torch_jit'          [0x00000013 .. 0x1de5c67a)
+     … +19 lines (ctrl+o to expand)
+  ⎿  Updated README.md +6
+      20      uv run ./gguf_parts.py ./models/granite-embedding-30m --par
+          t metadata --key tokenizer
+      21      uv run ./gguf_parts.py ./models/granite-embedding-30m --par
+          t tensors --key blk.0 --hex 32
+      22 
+      23 +Show the parts of an ONNX file (model fields, graph inputs/outp
+         +uts, nodes, initializers) and the byte range of each:          
+      24 +                                                               
+      25 +    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.
+         +onnx                                                           
+      26 +    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.
+         +onnx --part layout                                             
+      27 +    uv run ./onnx_parts.py ./models/microsoft--layoutlmv3-base.
+         +onnx --part initializers --key encoder.layer.0. --hex 32       
+      28 +                                                               
+      29  # Requirements
+      30 
+      31  uv https://docs.astral.sh/uv/getting-started/installation/
+  ⎿  Updated onnx_parts.py +1 -1
+      220              for vi, fld in zip(getattr(g, kind), by_number(f.g
+           raph_fields, GRAPH_FIELDS_BY_NAME[kind]))
+      221              if vi.name not in init_names
+      222          ]
+      223 -        print(f"== graph {kind}s  {len(pairs)}")              
+      223 +        print(f"{'' if kind == 'input' else chr(10)}== graph {
+          +kind}s  {len(pairs)}")                                        
+      224          width = max((len(vi.name) for vi, _ in pairs), default
+           =0)
+      225          for vi, fld in pairs:
+      226              print(f"  {vi.name:<{width}}  {value_type(vi):<40}
+            {span(fld.start, fld.size)}")
+  ⎿  Created
+     example-output/onnx_parts.py--models--microsoft--layoutlmv3-base.onnx
+     +117
+        1 +./models/microsoft--layoutlmv3-base.onnx: 478.4 MiB           
+        2 +                                                              
+        3 +== layout  [0x00000000 .. 0x1de5c67e)  5 ModelProto fields    
+        4 +  ir_version                 [0x00000000 .. 0x00000002)       
+          +  2 B                                                         
+        5 +  producer_name              [0x00000002 .. 0x0000000b)       
+          +  9 B                                                         
+        6 +  producer_version           [0x0000000b .. 0x00000013)       
+          +  8 B                                                         
+        7 +  graph                      [0x00000013 .. 0x1de5c67a)   478.
+          +4 MiB                                                         
+        8 +    node x1593               [0x00000019 .. 0x00044473)   273.
+          +1 KiB                                                         
+        9 +    name                     [0x00044473 .. 0x0004447e)       
+          + 11 B                                                         
+       10 +    initializer x212         [0x0004447e .. 0x1de5c551)   478.
+          +1 MiB                                                         
+       11 +    input x4                 [0x1de5c551 .. 0x1de5c637)       
+          +230 B                                                         
+       12 +    output                   [0x1de5c637 .. 0x1de5c67a)       
+          + 67 B                                                         
+       13 +  opset_import               [0x1de5c67a .. 0x1de5c67e)       
+          +  4 B                                                         
+       14 +                                                              
+       15 +== model fields                                               
+       16 +  ir_version         7                    [0x00000000 .. 0x000
+          +00002)                                                        
+       17 +  producer_name      'pytorch'            [0x00000002 .. 0x000
+          +0000b)                                                        
+       18 +  producer_version   '1.13.1'             [0x0000000b .. 0x000
+          +00013)                                                        
+       19 +  opset_import       ai.onnx v12          [0x1de5c67a .. 0x1de
+          +5c67e)                                                        
+       20 +  graph              'torch_jit'          [0x00000013 .. 0x1de
+          +5c67a)  478.4 MiB                                             
+       21 +                                                              
+       22 +== graph inputs  4                                            
+       23 +  input_ids       int64[batch_size, sequence_length]       [0x
+          +1de5c551 .. 0x1de5c587)                                       
+       24 +  bbox            int64[batch_size, sequence_length, 4]    [0x
+          +1de5c587 .. 0x1de5c5bc)                                       
+       25 +  attention_mask  int64[batch_size, sequence_length]       [0x
+          +1de5c5bc .. 0x1de5c5f7)                                       
+       26 +  pixel_values    float[batch_size, num_channels, 224, 224] [0
+          +x1de5c5f7 .. 0x1de5c637)                                      
+       27 +                                                              
+       28 +== graph outputs  1                                           
+       29 +  last_hidden_state  float[batch_size, sequence_length, 768]  
+          +[0x1de5c637 .. 0x1de5c67a)                                    
+       30 +                                                              
+       31 +== nodes  [0x00000019 .. 0x00044473)  1593 nodes, 273.1 KiB   
+       32 +  op types: Constant 374, Add 202, Unsqueeze 128, Gather 115, 
+          +Shape 108, MatMul 99, Mul 73, Div 70, Concat 63, ReduceMean 54
+          +, Transpose 52, Reshape 51, Sub 45, Pow 27, Sqrt 27, Cast 20, 
+          +ReduceMax 12, Softmax 12, Erf 12, ConstantOfShape 9, Where 5, 
+          +Expand 4, Equal 3, Greater 3, Abs 3, Less 3, Log 3, Min 3, One
+          +Hot 3, Clip 2, Tile 2, Range 2, Not 1, CumSum 1, Conv 1, Slice
+          + 1                                                            
+       33 +                                                              
+       34 +  [0x00000019 .. 0x0000005e)  /Constant                       
+          +            Constant     () -> /Constant_output_0             
+       35 +  [0x0000005e .. 0x0000008b)  /Shape                          
+          +            Shape        (input_ids) -> /Shape_output_0       
+       36 +  [0x0000008b .. 0x000000d4)  /Constant_1                     
+          +            Constant     () -> /Constant_1_output_0           
+       37 +  [0x000000d4 .. 0x0000012d)  /Gather                         
+          +            Gather       (/Shape_output_0, /Constant_1_output_
+          +0) -> /Gather_output_0                                        
+       38 +  [0x0000012d .. 0x00000176)  /Constant_2                     
+          +            Constant     () -> /Constant_2_output_0           
+       39 +  [0x00000176 .. 0x000001a7)  /Shape_1                        
+          +            Shape        (input_ids) -> /Shape_1_output_0     
+       40 +  [0x000001a7 .. 0x000001f0)  /Constant_3                     
+          +            Constant     () -> /Constant_3_output_0           
+     … +77 lines (ctrl+o to expand)
+
+● I added onnx_parts.py, which shows each part of an ONNX file and where it sits
+  in the file. I ran it on the LayoutLMv3 model and it took about 2 seconds.
+
+  Two things in the prompt didn't fit, so I changed them:
+  - Example file: ./models/granite-embedding-30m is a GGUF file (it starts with
+    GGUF). I used ./models/microsoft--layoutlmv3-base.onnx instead, which is the
+    only ONNX file in models/.
+  - Package: the gguf package can't read ONNX, so I added onnx with uv add onnx.
+    This changes pyproject.toml and uv.lock.
+
+  What it shows (--part, default all):
+  - layout: every field in file order. On this model the 212 weight tensors take
+    up 478.1 of the file's 478.4 MiB, and the 1593 graph nodes come before
+    them.
+  - header: the model-level fields: IR version 7, producer pytorch 1.13.1, opset
+    ai.onnx v12.
+  - io: the inputs (input_ids, bbox, attention_mask, pixel_values) and the
+    output (last_hidden_state), with element types and shapes.
+  - nodes: a count by operator type, then each node's inputs and outputs.
+  - initializers: each weight tensor's type and shape, where its raw data sits,
+    and its first few values.
+
+  The options match gguf_parts.py: --key, --hex N and --max-items. I also added
+  --limit (default 40, 0 for all), because the node list has 1593 entries.
+
+  The onnx package parses the file but doesn't report where anything is in it.
+  So the script has a small reader (walk, about 25 lines) that only reads the
+  protobuf field tags and lengths to get each byte range. The values themselves
+  all come from onnx.
+
+  Passing it a GGUF file prints "not an ONNX file" and exits with status 1.
+
+  I also added a README section and saved the full output to
+  example-output/onnx_parts.py--models--microsoft--layoutlmv3-base.onnx. Nothing
+  is committed.
+
+✻ Crunched for 1m 43s · done 4:43 PM
+
+❯ /restart 
+  ⎿  Successfully updated from 2.1.336 to version 2.1.337
